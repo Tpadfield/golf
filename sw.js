@@ -1,7 +1,7 @@
 /* Offline support for the golf app.
    Network first (so updates you upload show up straight away),
    falling back to the saved copy when there's no signal on the course. */
-const CACHE = "golf-app-v1";
+const CACHE = "golf-app-v2";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {

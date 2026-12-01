@@ -327,6 +327,42 @@
   .hm-btns{margin-top:4px}
   .fchip.locked{opacity:.9;cursor:default}
   .tz-row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;padding:8px 0;border-bottom:1px solid var(--line-soft)}
+
+  /* ---- Tom's additions ---- */
+  .be-row{display:grid;grid-template-columns:1fr 1fr 84px 30px;gap:6px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+  .be-row:last-child{border-bottom:none}
+  .be-row input,.be-row select{padding:7px 8px;font-size:15px;min-width:0;width:100%}
+  .be-name{font-weight:700}
+  .be-carry{display:flex;align-items:center;gap:4px}
+  .be-carry input{text-align:right}
+  .be-spec{grid-column:1/-1;font-size:13px!important;color:var(--ink-soft)}
+  .be-del{background:none;border:none;color:var(--muted);font-size:22px;line-height:1;padding:0}
+  .we-row{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:6px;align-items:center;padding:6px 0}
+  .we-row input{padding:7px 8px;font-size:15px;text-align:right;min-width:0;width:100%}
+  .we-h span{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:right}
+  .we-h span:first-child{text-align:left}
+  .we-n{font-weight:700}
+  .lad-part td{color:var(--ink-soft);font-style:italic}
+  .ps-row{display:grid;grid-template-columns:1fr 70px 26px;grid-template-rows:auto auto;gap:5px 8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+  .ps-row:last-child{border-bottom:none}
+  .ps-row input{padding:7px 9px;font-size:14.5px;min-width:0;width:100%}
+  .ps-b{grid-column:1;grid-row:1}.ps-t{grid-column:1;grid-row:2}
+  .ps-d{grid-column:2;grid-row:1/3;text-align:right;font-size:17px!important;font-weight:700;height:100%}
+  .ps-row .be-del{grid-column:3;grid-row:1/3}
+  .ps-h{display:grid;grid-template-columns:1fr 70px 26px;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .ps-h span:nth-child(2){text-align:right}
+  .pc-th{font-size:14px;padding:5px 0}
+  .pc-th b{display:inline-block;width:20px;color:var(--muted)}
+  .mbar{display:flex;height:26px;border-radius:8px;overflow:hidden;background:var(--line-soft);margin-top:6px}
+  .mbar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11.5px;font-weight:700;color:#fff;min-width:0}
+  .mbar.empty-bar i{background:var(--line-soft)}
+  .mH{background:#34a853}.mL{background:#4a7bd0}.mR{background:#d9733d}.mS{background:#8e8e93}.mG{background:#9b59b6}
+  .mleg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:12.5px;color:var(--ink-soft)}
+  .mleg span{display:flex;align-items:center;gap:5px}
+  .mleg i{width:9px;height:9px;border-radius:3px;display:inline-block}
+  .tr-good{color:#34a853!important}.tr-bad{color:#d9473d!important}
+  .mr-u{color:var(--muted)!important;font-weight:500!important}
+  .srow.wrap{flex-wrap:wrap}
   .cr-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
   .cr-row{display:flex;align-items:center;gap:8px;font-size:14px}
   .cr-row span:first-child{flex:1;font-weight:600}
@@ -1068,41 +1104,90 @@ html:not([data-theme]){background:#edf1f6 !important}
 
   <!-- ============ BAG ============ -->
   <section class="screen" id="s-bag">
-    <div class="card" id="sugCard" style="display:none">
-      <h2>Club distance review</h2>
-      <div class="hint" style="margin:0 0 4px">Based on your well-struck par-3 tee shots in calm or light wind. Nothing changes until you apply it.</div>
-      <div id="carrySug"></div>
+    <div class="subtabs" id="bagTabs">
+      <button class="subtab on" data-b="clubs">Clubs</button>
+      <button class="subtab" data-b="wedges">Wedges</button>
+      <button class="subtab" data-b="putting">Putting</button>
     </div>
-    <div class="card">
-      <h2>Your carries · used by the caddy</h2>
-      <div class="hint" style="margin:0 0 10px">Average carry in metres. Change these as your Trackman numbers firm up and every hole's club pick updates.</div>
-      <div id="carryEdit" class="cr-grid"></div>
-      <div class="btn-row" style="margin-top:12px"><button class="btn btn-sm btn-pri" id="carrySave">Save carries</button><button class="btn btn-sm btn-ghost" id="carryReset">Reset to bag sheet</button></div>
+
+    <div class="sub-pane on" id="b-clubs">
+      <div class="card" id="sugCard" style="display:none">
+        <h2>Club distance review</h2>
+        <div class="hint" style="margin:0 0 4px">Based on your well-struck par-3 tee shots in calm or light wind. Nothing changes until you apply it.</div>
+        <div id="carrySug"></div>
+      </div>
+      <div class="card">
+        <h2>Your bag · used by the caddy</h2>
+        <div class="hint" style="margin:0 0 10px">Rename, retype or remove any club, and set its average carry in yards. Changes save as you type and every hole's club pick updates.</div>
+        <div id="bagEdit"></div>
+        <div class="btn-row" style="margin-top:12px"><button class="btn btn-sm btn-pri" id="bagAdd">+ Add club</button><button class="btn btn-sm btn-ghost" id="bagReset">Reset to starter bag</button></div>
+        <div class="two" style="margin-top:14px">
+          <div class="field"><label for="bagPutter">Putter</label><input type="text" id="bagPutter" placeholder="Model"></div>
+          <div class="field"><label for="bagBall">Ball</label><input type="text" id="bagBall" placeholder="Model"></div>
+        </div>
+        <div class="hint" style="margin-top:0">Types matter: a <b>Tee iron</b> is never suggested for approaches, and <b>Wedge</b> unlocks ¾ and ½ swing distances.</div>
+      </div>
+      <div class="card">
+        <h2>Distance ladder</h2>
+        <table class="tbl"><thead><tr><th>Club</th><th style="text-align:right">Carry</th></tr></thead>
+          <tbody id="ladderTbl"></tbody></table>
+        <div class="hint">Full swings plus your wedge partials, longest to shortest.</div>
+      </div>
+      <div class="card">
+        <h2>Favourite lay-up</h2>
+        <div class="hint" style="margin:0 0 10px">The distance you most like to have in. When the caddy can't reach the green, it plans the lay-up to leave you inside this range.</div>
+        <div class="field"><label>Club</label><select id="layClub"></select></div>
+        <div class="two"><div class="field"><label>From (yd)</label><input type="number" inputmode="numeric" id="layMin"></div><div class="field"><label>To (yd)</label><input type="number" inputmode="numeric" id="layMax"></div></div>
+        <button class="btn btn-sm btn-pri" id="laySave">Save lay-up</button>
+      </div>
+      <div class="card">
+        <h2>Trackman targets &amp; notes</h2>
+        <textarea id="tmNotes" rows="4" placeholder="Spin, launch, carry spread targets…"></textarea>
+      </div>
     </div>
-    <div class="card">
-      <h2>Favourite lay-up</h2>
-      <div class="hint" style="margin:0 0 10px">The distance you most like to have in. When the caddy can't reach the green, it plans the lay-up to leave you inside this range.</div>
-      <div class="field"><label>Club</label><select id="layClub"></select></div>
-      <div class="two"><div class="field"><label>From (m)</label><input type="number" inputmode="numeric" id="layMin"></div><div class="field"><label>To (m)</label><input type="number" inputmode="numeric" id="layMax"></div></div>
-      <button class="btn btn-sm btn-pri" id="laySave">Save lay-up</button>
+
+    <div class="sub-pane" id="b-wedges">
+      <div class="card">
+        <h2>Wedge distances · yards</h2>
+        <div class="hint" style="margin:0 0 10px">Carry for a full, ¾ and ½ swing with each wedge. Inside wedge range the caddy picks the closest swing, e.g. "54° ½ swing".</div>
+        <div id="wedgeEdit"></div>
+        <div class="hint">A common reference: ½ = lead arm parallel to the ground on the way back, ¾ = hands at shoulder height. Use whatever positions you actually practise, and keep the tempo the same.</div>
+      </div>
     </div>
-    <div class="card">
-      <h2>Distance ladder · carry (m)</h2>
-      <table class="tbl"><thead><tr><th>Club</th><th style="text-align:right">Carry</th></tr></thead>
-        <tbody id="ladderTbl"></tbody></table>
-      <div class="hint">Estimates from your profile — recalibrate against real Trackman carries as you gather them.</div>
+
+    <div class="sub-pane" id="b-putting">
+      <div class="card">
+        <h2>Putt distances · stroke length</h2>
+        <div class="hint" style="margin:0 0 10px">On the practice green, keep the same tempo and change only the length of the stroke. Note how far each length rolls.</div>
+        <div class="field"><label for="puttWhere">Measured on (green and speed)</label><input type="text" id="puttWhere" placeholder="e.g. Manly practice green, medium-fast"></div>
+        <div class="lab" style="margin-top:0">Units</div><div class="chipwrap" id="puttUnit"></div>
+        <div id="puttStrokes" style="margin-top:10px"></div>
+        <datalist id="puttLens"><option value="1 in"><option value="2 in"><option value="3 in"><option value="4 in"><option value="6 in"><option value="Inside back foot"><option value="Back foot"><option value="Outside back foot"><option value="Inside front foot"><option value="Front foot"><option value="Outside front foot"><option value="Toe of back foot"><option value="Toe of front foot"></datalist>
+        <div class="btn-row" style="margin-top:12px"><button class="btn btn-sm btn-pri" id="puttAdd">+ Add length</button><button class="btn btn-sm btn-ghost" id="puttSort">Sort by distance</button></div>
+      </div>
+      <div class="card">
+        <h2>Putt finder</h2>
+        <div class="field"><label for="puttFindIn">Putt length</label><input type="number" inputmode="decimal" id="puttFindIn" placeholder="e.g. 20"></div>
+        <div class="pill-note" id="puttFindOut"></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+          <h2 style="margin:0">Putting thoughts</h2>
+          <span><button class="linkbtn" id="puttThoughtsReset">Starter set</button><button class="linkbtn" id="puttThoughtsEdit">Edit</button></span>
+        </div>
+        <div id="puttThoughts"></div>
+      </div>
+      <div class="card">
+        <h2>Putting misses</h2>
+        <div id="puttMissOut"></div>
+      </div>
     </div>
-    <div class="card">
-      <h2>The bag</h2>
-      <table class="tbl"><thead><tr><th>Club</th><th>Spec</th></tr></thead>
-        <tbody id="bagTbl"></tbody></table>
-    </div>
-    <div class="card">
-      <h2>Trackman targets</h2>
-      <p class="kv"><b>Driver</b> <span>— spin 2,200–2,600 rpm · launch 12–14° · smash &gt; 1.45.</span></p>
-      <p class="kv"><b>5 wood / 2 iron</b> <span>— watch attack angle: shallow sweep, not a steep chop.</span></p>
-      <p class="kv"><b>7 iron</b> <span>— chase a tight carry spread; target 88–92 mph to load the Project X IO shaft.</span></p>
-    </div>
+  </section>
+
+  <!-- ============ MISSES ============ -->
+  <section class="screen" id="s-misses">
+    <div class="chipwrap" id="missRange" style="margin-bottom:12px"></div>
+    <div id="missOut"></div>
   </section>
 
   <!-- ============ MORE ============ -->
@@ -1214,6 +1299,7 @@ out geom;</pre>
   <button data-go="today" class="on"><span class="ni"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span>Today</button>
   <button data-go="rounds"><span class="ni"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Rounds</button>
   <button data-go="practice"><span class="ni"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>Practice</button>
+  <button data-go="misses"><span class="ni"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span>Misses</button>
   <button data-go="bag"><span class="ni"><svg viewBox="0 0 24 24"><path d="M7 8h10l1 13H6z"/><path d="M9 8V5a3 3 0 0 1 6 0v3"/></svg></span>Bag</button>
   <button data-go="more"><span class="ni"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></span>More</button>
 </nav>
@@ -1232,6 +1318,10 @@ var COURSE_DATA={};try{COURSE_DATA=JSON.parse(document.getElementById("courseDat
 /* ---------------- storage ---------------- */
 var KEY="willGolf.v1";
 function isoToday(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+var YD=1.0936133;
+function Y(m){return (m==null||m===""||isNaN(m))?m:Math.round(m*YD);}
+function toM(y){return y/YD;}
+function ydNote(t){return String(t==null?"":t).replace(/(~?)(\d+)(\s?[\u2013-]\s?(\d+))?\s?m\b(?!\/)/g,function(_,w,a,r,b){return w+Y(+a)+(b?"\u2013"+Y(+b):"")+" yd";});}
 function esc(s){return (s==null?"":String(s)).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 
 /* default course data (all editable). CR/slope are sensible defaults — verify under More>Courses. */
@@ -1296,6 +1386,7 @@ function load(){
   if(!D.theme)D.theme="auto";
   if(!D.trouble)D.trouble={}; if(!D.myClub)D.myClub={}; if(!D.carries)D.carries={}; if(!D.layup)D.layup={}; if(!D.sugDismiss)D.sugDismiss={}; if(!D.measure)D.measure={};
   if(!D.ticks)D.ticks={};
+  bag(); puttData(); if(!D.bagExtra)D.bagExtra={putter:"Odyssey Ai-ONE Jailbird Mini",ball:"Srixon Z-Star"};
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
 
@@ -1388,7 +1479,9 @@ function go(screen){
 document.getElementById("nav").addEventListener("click",function(e){
   var b=e.target.closest("button"); if(!b)return; go(b.dataset.go);
   if(b.dataset.go==="rounds")showRoundsHome();
-  if(b.dataset.go==="bag")renderSuggestions();
+  if(b.dataset.go==="bag")renderBag();
+  if(b.dataset.go==="today")renderToday();
+  if(b.dataset.go==="misses")renderMisses();
 });
 document.querySelectorAll(".qa").forEach(function(q){
   q.addEventListener("click",function(){
@@ -1557,7 +1650,7 @@ function goalEval(c){
 }
 function goalGrid(list){
   var hits=list.filter(function(g){return g.hit===true;}).length, meas=list.filter(function(g){return g.hit!=null;}).length;
-  return '<div class="goal-head"><span>Goals · 16 → '+goals().hcp+'</span><b>'+hits+' of '+meas+' hit</b></div><div class="ggrid">'+
+  return '<div class="goal-head"><span>Goals · '+(D.profile.startIndex||16)+' → '+goals().hcp+'</span><b>'+hits+' of '+meas+' hit</b></div><div class="ggrid">'+
     list.map(function(g){
       return '<div class="gbox">'+(g.hit===true?'<span class="gmark y">✓</span>':g.hit===false?'<span class="gmark n">✕</span>':'')+
         '<div class="v">'+esc(String(g.val))+'</div><div class="k">'+esc(g.label)+'</div><div class="t">'+esc(g.target)+'</div></div>';
@@ -1603,20 +1696,20 @@ var CE={
   polyd:function(p,q){var m=1e9;for(var i=0;i<q.length;i++)m=Math.min(m,CE.segd(p,q[i],q[(i+1)%q.length]));return m;},
   inside:function(p,q){var c=false;for(var i=0,j=q.length-1;i<q.length;j=i++){if(((q[i][1]>p[1])!==(q[j][1]>p[1]))&&(p[0]<(q[j][0]-q[i][0])*(p[1]-q[i][1])/(q[j][1]-q[i][1]+1e-12)+q[i][0]))c=!c;}return c;}
 };
-function carriesNow(){var c={},u=(typeof D!=="undefined"&&D.carries)||{};CLUBS.forEach(function(k){c[k]=u[k]!=null?u[k]:CARRY_DEFAULT[k];});return c;}
-function clubFor(d,C){var best=null,list=["4 iron","5 iron","6 iron","7 iron","8 iron","9 iron","PW","50°","54°","58°"];
+function carriesNow(){var c={};bag().forEach(function(x){if(x.name&&x.carry>0)c[x.name]=x.carry;});return c;}
+function clubFor(d,C){var best=null,list=approachClubs();
   list.forEach(function(k){if(C[k]>=d-3)best=k;});
-  if(best)return best; if(d<=C["5 wood"]+3)return "5 wood"; return "5 wood";}
+  return best||list[0]||teeClubs()[0]||"Driver";}
 var LAYUP_DEFAULT={club:"50°",min:95,max:105};
 function layupNow(){var l=(typeof D!=="undefined"&&D.layup)||{};return {club:l.club||LAYUP_DEFAULT.club,min:l.min||LAYUP_DEFAULT.min,max:l.max||LAYUP_DEFAULT.max};}
 /* pick the lay-up club that leaves you inside your favourite range (2 iron excluded: tee only) */
 function layupPlan(rem,C){var L=layupNow(),target=(L.min+L.max)/2,best=null;
-  ["5 wood","4 iron","5 iron","6 iron","7 iron","8 iron","9 iron","PW","50°","54°"].forEach(function(k){
-    var leave=Math.round(rem-C[k]-(k==="5 wood"?8:3)); if(leave<30)return;
+  approachClubs().forEach(function(k){
+    var leave=Math.round(rem-C[k]-(clubType(k)==="wood"?8:3)); if(leave<30)return;
     var inR=leave>=L.min&&leave<=L.max, score=(inR?0:1000)+Math.abs(leave-target);
     if(!best||score<best.score)best={club:k,leave:leave,inR:inR,score:score};});
-  return {club:best?best.club:"PW",leave:best?best.leave:Math.round(rem-C.PW),L:L,inR:best?best.inR:false};}
-function shortName(k){return {"Driver":"Driver","5 wood":"5W","2 iron":"2i","4 iron":"4i","5 iron":"5i","6 iron":"6i","7 iron":"7i","8 iron":"8i","9 iron":"9i","PW":"PW","50°":"50°","54°":"54°","58°":"58°"}[k]||k;}
+  var sc=approachClubs().slice(-1)[0];return {club:best?best.club:sc,leave:best?best.leave:Math.round(rem-(C[sc]||0)),L:L,inR:best?best.inR:false};}
+function shortName(k){var m=String(k==null?"":k).match(/^(\d)\s*-?\s*(iron|wood|hybrid|rescue|utility)$/i);if(m)return m[1]+({iron:"i",wood:"W",hybrid:"H",rescue:"H",utility:"U"}[m[2].toLowerCase()]);return k;}
 /* trouble zones the player added: {type:"trees|ob|water|rough", side:"left|right", start, end, off:0|10|20} -> polygon in map px */
 function troubleZones(h,list,u){
   var s=h.s, n=[-u[1],u[0]], out=[];
@@ -1667,14 +1760,14 @@ function planHole(h,opts){
   var hazNames={bunker:"bunker",water:"water",trees:"trees",ob:"OB",rough:"long rough"};
   if(h.par===3){
     var plays=playsLike(h.len+lenOff), auto3=clubFor(plays,C); teeClub=opts.myClub||auto3;
-    if(!opts.myClub&&opts.p3bump){var ladder=["5 wood","4 iron","5 iron","6 iron","7 iron","8 iron","9 iron","PW","50°","54°","58°"],ix=ladder.indexOf(teeClub);
+    if(!opts.myClub&&opts.p3bump){var ladder=approachClubs(),ix=ladder.indexOf(teeClub);
       if(ix>=0){var nx=Math.max(0,Math.min(ladder.length-1,ix-opts.p3bump));teeClub=ladder[nx];}}
     var gs=h.haz.filter(function(z){return z.gs;}), sides={};
     gs.forEach(function(z){sides[(z.carry<h.front+4&&z.reach<h.front)?"front":z.side]=1;});
     var sl=Object.keys(sides); if(sl.length)tags.push("Bunkers "+sl.join(", "));
     if(h.haz.some(function(z){return z.k==="water";}))tags.push("Water in play");
-    rows.push(["tee","Club","<b>"+teeClub+"</b> · plays "+plays+" m"+(opts.myClub?" (your club)":(opts.p3bump?" (adjusted from "+auto3+" by your history here)":""))+" to the pin. Green: front "+playsFB(h.front+lenOff)+", back "+playsFB(h.back+lenOff)+"."+(opts.measured?" (Using your laser reading.)":"")]);
-    var tip="Your approach misses run short, so if you're between clubs take the longer one.";
+    rows.push(["tee","Club","<b>"+teeClub+"</b> · plays "+Y(plays)+" yd"+(opts.myClub?" (your club)":(opts.p3bump?" (adjusted from "+auto3+" by your history here)":""))+" to the pin. Green: front "+Y(playsFB(h.front+lenOff))+", back "+Y(playsFB(h.back+lenOff))+"."+(opts.measured?" (Using your laser reading.)":"")]);
+    var tip=approachTip();
     if(sides.front)tip+=" There's sand short, so short is the worst miss.";
     rows.push(["app","Your pattern",tip]);
     var safe=["left","right"].filter(function(x){return !sides[x];});
@@ -1682,50 +1775,50 @@ function planHole(h,opts){
     overlay+='<line x1="'+T[0]+'" y1="'+T[1]+'" x2="'+G[0]+'" y2="'+G[1]+'" class="yb-shot"/>';
     overlay+='<text x="'+((T[0]+G[0])/2+10)+'" y="'+((T[1]+G[1])/2)+'" class="yb-club">'+shortName(teeClub)+'</text>';
   } else {
-    var opts2=["Driver","5 wood","2 iron","4 iron","5 iron","6 iron","7 iron","8 iron","9 iron"].filter(function(k){
-        if(RU.noDriver&&k==="Driver")return false; if(RU.maxTee&&C[k]+(ROLL[k]||5)>RU.maxTee+5)return false;
-      if(opts.cross){var tt=Math.round(C[k]*(1-wp)), tl=tt+(ROLL[k]||5);
+    var opts2=teeClubs().filter(function(k){
+        if(RU.noDriver&&k==="Driver")return false; if(RU.maxTee&&C[k]+rollFor(k)>RU.maxTee+5)return false;
+      if(opts.cross){var tt=Math.round(C[k]*(1-wp)), tl=tt+rollFor(k);
         if(opts.cross.b==null){ if(tl>opts.cross.a-8)return false; }
         else if(!(tl<=opts.cross.a-8||tt>=opts.cross.b+10))return false;}
       return true;}), notes={}, choice=null;
-    if(opts.cross)tags.unshift((opts.cross.label||"Water")+" from "+opts.cross.a+(opts.cross.b?"–"+opts.cross.b:"")+" m (your laser)");
+    if(opts.cross)tags.unshift((opts.cross.label||"Water")+" from "+Y(opts.cross.a)+(opts.cross.b?"–"+Y(opts.cross.b):"")+" yd (your laser)");
     if(RU.noDriver)tags.push("Club advice: driver stays in the bag");
-    if(RU.maxTee)tags.push("Club advice: tee shot about "+RU.maxTee+" m");
+    if(RU.maxTee)tags.push("Club advice: tee shot about "+Y(RU.maxTee)+" yd");
     function landFor(tot){var ap=h.corner?pl[1]:alongPl(pl,tot*s),la=CE.d(T,ap),uu=[(ap[0]-T[0])/la,(ap[1]-T[1])/la];return {P:[T[0]+uu[0]*tot*s,T[1]+uu[1]*tot*s],u:uu};}
-    opts2.forEach(function(k){var tot=Math.round(C[k]*(1-wp))+(ROLL[k]||5), LF=landFor(tot), P=LF.P; u=LF.u; nrm=[-u[1],u[0]];
+    opts2.forEach(function(k){var tot=Math.round(C[k]*(1-wp))+rollFor(k), LF=landFor(tot), P=LF.P; u=LF.u; nrm=[-u[1],u[0]];
       var inF=h.fair.length?inOwnFair(h,P):true, hz=hazAt(P), r=CE.d(P,G)/s, w=h.fair.length?widthAt(h,P,u):30;
       var through=!!h.corner&&tot>h.corner.d&&!inF;
       notes[k]={tot:tot,P:P,inF:inF,hz:hz,rem:r,w:w,through:through,u:LF.u};
       if(!choice&&inF&&!hz.length&&r>60)choice=k;});
     if(choice==="Driver"){var nd=notes.Driver;
       u=nd.u; nrm=[-u[1],u[0]];
-      if(nd.w<25&&troubleNearEdge(nd.P,nd.w)){["2 iron","4 iron"].some(function(a){if(notes[a].inF&&!notes[a].hz.length){choice=a;return true;}return false;});tags.push("Narrow: trouble close to the fairway");}
-      else if(h.fair.length&&nd.w<25)tags.push("Narrow fairway ("+nd.w+" m)");}
+      if(nd.w<25&&troubleNearEdge(nd.P,nd.w)){fairwayFinders().some(function(a){if(notes[a]&&notes[a].inF&&!notes[a].hz.length){choice=a;return true;}return false;});tags.push("Narrow: trouble close to the fairway");}
+      else if(h.fair.length&&nd.w<25)tags.push("Narrow fairway ("+Y(nd.w)+" yd)");}
     if(!choice){choice=opts2.slice().sort(function(a,b){var A=notes[a],B=notes[b];return (A.hz.length>0)-(B.hz.length>0)||(A.through-B.through)||((!A.inF)-(!B.inF))||(B.w-A.w);})[0];}
     var auto=choice; teeClub=opts.myClub&&notes[opts.myClub]?opts.myClub:choice;
     if(opts.myClub&&!notes[opts.myClub]){teeClub=opts.myClub;var tt=C[teeClub]+5,LF2=landFor(tt);notes[teeClub]={tot:tt,P:LF2.P,inF:true,hz:[],rem:0,w:30,u:LF2.u};notes[teeClub].rem=CE.d(notes[teeClub].P,G)/s;notes[teeClub].hz=hazAt(notes[teeClub].P);notes[teeClub].inF=h.fair.length?inOwnFair(h,notes[teeClub].P):true;}
     var N=notes[teeClub]; landing=N.P; rem=Math.round(N.rem); u=N.u; nrm=[-u[1],u[0]];
     var noneFit=h.fair.length&&!opts2.some(function(k){return notes[k].inF;});
     if(noneFit)warn.push("Map check: none of your tee clubs land on this hole's mapped fairway, so the map may be off here. Trust your eyes and mark trouble or set your club.");
-    if(h.corner)tags.unshift("Dogleg "+h.corner.dir+" at "+h.corner.d+" m");
+    if(h.corner)tags.unshift("Dogleg "+h.corner.dir+" at "+Y(h.corner.d)+" yd");
     var why=[];
     if(!opts.myClub){opts2.slice(0,opts2.indexOf(choice)).forEach(function(k){var x=notes[k];
-      if(x.through)why.push(shortName(k)+" ("+x.tot+" m) runs through the corner");
-      else if(x.hz.length)why.push(shortName(k)+" ("+x.tot+" m) finds the "+hazNames[x.hz[0].k]+" "+x.hz[0].side);
-      else if(!x.inF)why.push(shortName(k)+" ("+x.tot+" m) runs out of fairway");
-      else if(x.w<25)why.push("fairway ~"+x.w+" m wide at "+shortName(k)+" distance");});}
-    var first="<b>"+teeClub+"</b>"+(opts.myClub?" (your club)":"")+" · about "+N.tot+" m"+(h.corner?" towards the corner":"");
+      if(x.through)why.push(shortName(k)+" ("+Y(x.tot)+" yd) runs through the corner");
+      else if(x.hz.length)why.push(shortName(k)+" ("+Y(x.tot)+" yd) finds the "+hazNames[x.hz[0].k]+" "+x.hz[0].side);
+      else if(!x.inF)why.push(shortName(k)+" ("+Y(x.tot)+" yd) runs out of fairway");
+      else if(x.w<25)why.push("fairway ~"+Y(x.w)+" yd wide at "+shortName(k)+" distance");});}
+    var first="<b>"+teeClub+"</b>"+(opts.myClub?" (your club)":"")+" · about "+Y(N.tot)+" yd"+(h.corner?" towards the corner":"");
     if(opts.myClub&&opts.myClub!==auto)first+=". Plan would pick "+auto;
     if(opts.myClub&&N.hz.length)warn.push("Heads up: "+opts.myClub+" reaches the "+hazNames[N.hz[0].k]+" "+N.hz[0].side+".");
     if(opts.myClub&&!N.inF&&h.fair.length)warn.push("Heads up: "+opts.myClub+" runs out of the fairway.");
     rows.push(["tee","Tee",first+(why.length?"; "+why.slice(0,2).join("; ")+".":".")]);
     var playsRem=playsLike(rem);
     function layRow(label,prefix){var lp=layupPlan(rem,C);
-      rows.push(["app",label,prefix+"Lay up with <b>"+lp.club+"</b> to leave about <b>"+lp.leave+" m</b>"+(lp.inR?", in your "+lp.L.club+" range ("+lp.L.min+"–"+lp.L.max+" m).":" (closest to your "+lp.L.min+"–"+lp.L.max+" m range).")]);}
-    if(h.par===4){ if(playsRem>C["5 wood"]+5)layRow("Approach",playsRem+" m left, out of range. ");
-                   else rows.push(["app","Approach","About <b>"+playsRem+" m</b> left: <b>"+clubFor(playsRem,C)+"</b>."]);}
-    else{ if(rem>C["4 iron"]+10)layRow("Second",rem+" m left. ");
-          else rows.push(["app","Second",playsRem+" m left: <b>"+clubFor(playsRem,C)+"</b> if the lie's good; otherwise lay up to your "+layupNow().club+" range."]);}
+      rows.push(["app",label,prefix+"Lay up with <b>"+lp.club+"</b> to leave about <b>"+Y(lp.leave)+" yd</b>"+(lp.inR?", in your "+lp.L.club+" range ("+Y(lp.L.min)+"–"+Y(lp.L.max)+" yd).":" (closest to your "+Y(lp.L.min)+"–"+Y(lp.L.max)+" yd range).")]);}
+    if(h.par===4){ if(playsRem>maxApproach()+5)layRow("Approach",Y(playsRem)+" yd left, out of range. ");
+                   else rows.push(["app","Approach","About <b>"+Y(playsRem)+" yd</b> left: <b>"+clubLabel(playsRem,C)+"</b>."]);}
+    else{ if(rem>longIron()+10)layRow("Second",Y(rem)+" yd left. ");
+          else rows.push(["app","Second",Y(playsRem)+" yd left: <b>"+clubLabel(playsRem,C)+"</b> if the lie's good; otherwise lay up to your "+layupNow().club+" range."]);}
     var Lh=0,Rh=0;
     h.haz.forEach(function(z){if(!z.gs&&Math.abs(z.reach-N.tot)<45){if(z.side==="left")Lh++;else Rh++;}});
     zones.forEach(function(z){if(z.z.start-20<=N.tot&&N.tot<=z.z.end+20){if(z.z.side==="left")Lh+=2;else Rh+=2;}});
@@ -1733,11 +1826,11 @@ function planHole(h,opts){
     var sL=Lh*3+tl,sR=Rh*3+tr2,bail;
     if(Math.abs(sL-sR)<=2)bail="Centre; trouble is similar both sides.";
     else bail=(sR>sL?"Left side":"Right side")+", away from the "+((sR>sL?Rh:Lh)?"hazard":"trees")+".";
-    if(sR>sL)bail+=" Your miss is right, so aim left-centre.";
+    bail+=teeAimTip(sL,sR);
     if(RU.aim)bail="Club line: the "+RU.aim+" side of the fairway. "+bail;
     rows.push(["safe","Bail out",bail]);
     h.haz.filter(function(z){return !z.gs;}).slice(0,3).forEach(function(z){
-      tags.push(z.k==="water"&&z.carry-z.reach>120?"Water along the "+z.side:(z.k==="water"?"Water ":"Bunker ")+z.side+" "+z.reach+"–"+z.carry);});
+      tags.push(z.k==="water"&&z.carry-z.reach>120?"Water along the "+z.side:(z.k==="water"?"Water ":"Bunker ")+z.side+" "+Y(z.reach)+"–"+Y(z.carry)+" yd");});
     if(h.haz.some(function(z){return z.k==="water"&&z.gs;}))tags.push("Water by the green");
     overlay+='<line x1="'+T[0]+'" y1="'+T[1]+'" x2="'+landing[0].toFixed(1)+'" y2="'+landing[1].toFixed(1)+'" class="yb-shot"/>';
     overlay+='<line x1="'+landing[0].toFixed(1)+'" y1="'+landing[1].toFixed(1)+'" x2="'+G[0]+'" y2="'+G[1]+'" class="yb-shot2"/>';
@@ -1745,7 +1838,7 @@ function planHole(h,opts){
     var lx=landing[0]<h.vw-70;overlay+='<text x="'+(landing[0]+(lx?10:-10)).toFixed(1)+'" y="'+(landing[1]-8).toFixed(1)+'" text-anchor="'+(lx?"start":"end")+'" class="yb-club">'+shortName(teeClub)+'</text>';
   }
   zones.forEach(function(z){overlay='<path d="M'+z.pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" L")+' Z" class="yb-trouble yb-tr-'+z.z.type+'"/>'+overlay;
-    tags.push((hazNames[z.z.type]||z.z.type).replace(/^./,function(c){return c.toUpperCase();})+" "+z.z.side+" "+z.z.start+"–"+z.z.end+(z.z.club?" (club)":" (yours)"));});
+    tags.push((hazNames[z.z.type]||z.z.type).replace(/^./,function(c){return c.toUpperCase();})+" "+z.z.side+" "+Y(z.z.start)+"–"+Y(z.z.end)+" yd"+(z.z.club?" (club)":" (yours)"));});
   return {teeClub:teeClub,landing:landing,rem:rem,tags:tags,rows:rows,warn:warn,overlay:overlay,plays:(h.par===3?plays:null),auto3:(h.par===3?auto3:null)};
 }
 
@@ -1811,9 +1904,9 @@ function caddyCard(geo,d,i){
       "Laser the <b>near edge</b> of the "+esc((CHK.label||"water").toLowerCase())+" (and the far edge if you might carry it) and enter it. The caddy will adjust the read.";
     var have=CHK.type==="front"?!!M.front:!!M.near;
     out+='<div class="chk"><div class="chk-h">Confirm on the tee</div><div class="chk-t">'+txt+'</div>'+
-      (have?'<div class="chk-ok">Using your reading: '+(CHK.type==="front"?'front '+M.front+' m'+(M.adj?' (slope)':(M.slope?', slope '+M.slope+' m':''))+'; map said '+h.front:esc(CHK.label||"Water")+' '+M.near+(M.far?'–'+M.far:'')+' m')+' <button class="linkbtn" data-mclear>Clear</button></div>':
+      (have?'<div class="chk-ok">Using your reading: '+(CHK.type==="front"?'front '+Y(M.front)+' yd'+(M.adj?' (slope)':(M.slope?', slope '+Y(M.slope)+' yd':''))+'; map said '+Y(h.front):esc(CHK.label||"Water")+' '+Y(M.near)+(M.far?'–'+Y(M.far):'')+' yd')+' <button class="linkbtn" data-mclear>Clear</button></div>':
       '<div class="chk-in">'+(CHK.type==="front"?
-        '<input type="number" inputmode="numeric" id="mA" placeholder="Front, slope reading (m)">':
+        '<input type="number" inputmode="numeric" id="mA" placeholder="Front, slope reading (yd)">':
         '<input type="number" inputmode="numeric" id="mA" placeholder="Near edge (slope)"><input type="number" inputmode="numeric" id="mB" placeholder="Far edge (optional)">')+
       '<button class="btn btn-sm btn-pri" data-msave>Use</button></div>')+'</div>';
     window.__chk={key:key,type:CHK.type};
@@ -1826,16 +1919,16 @@ function caddyCard(geo,d,i){
       '<div class="btn-row" style="margin-top:6px"><button class="btn btn-sm btn-pri" data-wup="1">Update</button><button class="btn btn-sm btn-ghost" data-wup="0">Ignore</button></div></div>':'')+
     (h.par===3?'<div class="hm-ctl-row"><span class="hm-ctl-l">This hole</span>'+["calm","light","strong"].map(function(x){return '<button class="fchip sm'+(WI.str===x?' on':'')+'" data-hw="'+x+'">'+x[0].toUpperCase()+x.slice(1)+'</button>';}).join("")+'</div>':'')+'</div>';
   if(hist&&hist.length)out+='<div class="hm-hist"><span class="pk">Your history here</span> '+hist.slice(0,3).map(function(x){return esc(shortName(x.club))+' '+x.res+(x.strike==="mis"?' (mishit)':'')+' ('+x.wind+')';}).join(" · ")+'</div>';
-  if(!hidden)out+='<div class="hm-map"><svg viewBox="0 0 '+h.vw+' '+h.vh+'" xmlns="http://www.w3.org/2000/svg">'+h.svg+'<g>'+p.overlay+'</g></svg></div>';
+  if(!hidden)out+='<div class="hm-map"><svg viewBox="0 0 '+h.vw+' '+h.vh+'" xmlns="http://www.w3.org/2000/svg">'+mapSvg(h)+'<g>'+p.overlay+'</g></svg></div>';
   out+='<div class="hm-plan">'+p.rows.map(function(r){return '<div class="prow"><div class="pic">'+CICON[r[0]]+'</div><div><div class="pk">'+r[1]+'</div><div class="pv">'+r[2]+'</div></div></div>';}).join("")+'</div>';
-  var cn=(geo.cd.notes||{})[String(h.n)]; if(cn)out+='<div class="hm-clubnote"><div class="pk" style="margin-bottom:4px">'+esc(geo.cd.notesLabel||"Club notes")+'</div>'+esc(cn)+'</div>';
+  var cn=(geo.cd.notes||{})[String(h.n)]; if(cn)out+='<div class="hm-clubnote"><div class="pk" style="margin-bottom:4px">'+esc(geo.cd.notesLabel||"Club notes")+'</div>'+esc(ydNote(cn))+'</div>';
   if(KO){
     var haveO=KO.type==="front"?!!M.front:!!M.near, openO=haveO||(window.__offOpen===key);
     if(openO){
       var calBox='<div class="chk"><div class="chk-h">Calibrate</div>'+
-        (haveO?'<div class="chk-ok" style="margin-top:0">Using your reading: '+(KO.type==="front"?'front '+M.front+' m; map said '+h.front:esc(KO.label)+' '+M.near+' m; map said '+M.mapNear+'. Whole hole shifted '+((M.near-M.mapNear)>0?'+':'')+(M.near-M.mapNear)+' m')+' <button class="linkbtn" data-oclear>Clear</button></div>':
-        '<div class="chk-t">Laser the '+(KO.type==="front"?'<b>front edge</b>':(KO.lm?KO.lm:'<b>near edge of the '+esc(KO.label)+'</b>')+' (map: '+KO.map+' m)')+' and enter it. The caddy will adjust the read.</div>'+
-        '<div class="chk-in"><input type="number" inputmode="numeric" id="oA" placeholder="'+(KO.type==="front"?"Front (m)":(KO.lm?"Distance (m)":"Near edge (m)"))+'"><button class="btn btn-sm btn-pri" data-osave>Use</button></div>')+'</div>';
+        (haveO?'<div class="chk-ok" style="margin-top:0">Using your reading: '+(KO.type==="front"?'front '+Y(M.front)+' yd; map said '+Y(h.front):esc(KO.label)+' '+Y(M.near)+' yd; map said '+Y(M.mapNear)+'. Whole hole shifted '+((M.near-M.mapNear)>0?'+':'')+Y(M.near-M.mapNear)+' yd')+' <button class="linkbtn" data-oclear>Clear</button></div>':
+        '<div class="chk-t">Laser the '+(KO.type==="front"?'<b>front edge</b>':(KO.lm?KO.lm:'<b>near edge of the '+esc(KO.label)+'</b>')+' (map: '+Y(KO.map)+' yd)')+' and enter it. The caddy will adjust the read.</div>'+
+        '<div class="chk-in"><input type="number" inputmode="numeric" id="oA" placeholder="'+(KO.type==="front"?"Front (yd)":(KO.lm?"Distance (yd)":"Near edge (yd)"))+'"><button class="btn btn-sm btn-pri" data-osave>Use</button></div>')+'</div>';
       out=out.replace('</span></div>','</span></div>'+calBox);
     } else out=out.replace("@@CAL@@",'<button class="linkbtn hm-cal" data-oopen>Calibrate</button>');
     window.__ko={key:key,ko:KO};
@@ -1855,24 +1948,24 @@ function wireCaddy(geo){
   var a=document.getElementById("addTrouble"); if(a)a.onclick=function(){openTrouble(geo);};
   var ms=document.querySelector("#pBody [data-msave]"); if(ms)ms.onclick=function(){var c=window.__chk; if(!c)return;
     var A=parseInt(document.getElementById("mA").value,10), bEl=document.getElementById("mB"), B=bEl?parseInt(bEl.value,10):NaN; if(!(A>0))return;
-    D.measure=D.measure||{}; D.measure[c.key]=c.type==="front"?{front:A,adj:true}:{near:A,far:B>A?B:null}; save(); renderHole();};
+    D.measure=D.measure||{}; D.measure[c.key]=c.type==="front"?{front:toM(A),adj:true}:{near:toM(A),far:B>A?toM(B):null}; save(); renderHole();};
   var oo=document.querySelector("#pBody [data-oopen]"); if(oo)oo.onclick=function(){window.__offOpen=window.__ko&&window.__ko.key;renderHole();};
   var os=document.querySelector("#pBody [data-osave]"); if(os)os.onclick=function(){var c=window.__ko; if(!c)return; var A=parseInt(document.getElementById("oA").value,10); if(!(A>0))return;
-    D.measure=D.measure||{}; D.measure[c.key]=c.ko.type==="front"?{front:A,adj:true}:{near:A,mapNear:c.ko.map+(c.ko.green?(c.ko.elev||0):0)}; window.__offOpen=null; save(); renderHole();};
+    D.measure=D.measure||{}; D.measure[c.key]=c.ko.type==="front"?{front:toM(A),adj:true}:{near:toM(A),mapNear:c.ko.map+(c.ko.green?(c.ko.elev||0):0)}; window.__offOpen=null; save(); renderHole();};
   var oc=document.querySelector("#pBody [data-oclear]"); if(oc)oc.onclick=function(){var c=window.__ko; if(c&&D.measure){delete D.measure[c.key]; save(); renderHole();}};
   var mc=document.querySelector("#pBody [data-mclear]"); if(mc)mc.onclick=function(){var c=window.__chk; if(c&&D.measure){delete D.measure[c.key]; save(); renderHole();}};
   var m=document.getElementById("myClubBtn"); if(m)m.onclick=function(){openMyClub(geo);};
 }
 function openTrouble(geo){
   var key=geo.key, list=D.trouble[key]||[], f={type:"trees",side:"right",off:0};
-  var TYPES=[["trees","Trees"],["ob","OB"],["water","Water"],["rough","Long rough"]], OFF=[[0,"On the edge"],[10,"~10 m off"],[20,"20 m+ off"]];
+  var TYPES=[["trees","Trees"],["ob","OB"],["water","Water"],["rough","Long rough"]], OFF=[[0,"On the edge"],[10,"~10 yd off"],[20,"20 yd+ off"]];
   function draw(){
-    var existing=list.map(function(z,k){return '<div class="tz-row"><span>'+({trees:"Trees",ob:"OB",water:"Water",rough:"Long rough"}[z.type])+' '+z.side+' · '+z.start+'–'+z.end+' m · '+(z.off?("~"+z.off+" m off"):"edge")+'</span><button class="linkbtn" data-tzdel="'+k+'">Remove</button></div>';}).join("");
+    var existing=list.map(function(z,k){return '<div class="tz-row"><span>'+({trees:"Trees",ob:"OB",water:"Water",rough:"Long rough"}[z.type])+' '+z.side+' · '+Y(z.start)+'–'+Y(z.end)+' yd · '+(z.off?("~"+z.off+" yd off"):"edge")+'</span><button class="linkbtn" data-tzdel="'+k+'">Remove</button></div>';}).join("");
     openModal('<h3>Trouble on this hole</h3>'+(existing?'<div style="margin-bottom:12px">'+existing+'</div>':'')+
       '<div class="lab" style="margin-top:0">Type</div><div class="chipwrap">'+TYPES.map(function(x){return '<button class="fchip'+(f.type===x[0]?' on':'')+'" data-tt="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>'+
       '<div class="lab">Side</div><div class="chipwrap">'+["left","right"].map(function(x){return '<button class="fchip'+(f.side===x?' on':'')+'" data-ts="'+x+'">'+(x==="left"?"Left":"Right")+'</button>';}).join("")+'</div>'+
-      '<div class="two" style="margin-top:12px"><div class="field"><label>Starts (m from tee)</label><input type="number" inputmode="numeric" id="tzStart" placeholder="e.g. 190" value="'+(f.start||"")+'"></div>'+
-      '<div class="field"><label>Ends (m from tee)</label><input type="number" inputmode="numeric" id="tzEnd" placeholder="e.g. 260" value="'+(f.end||"")+'"></div></div>'+
+      '<div class="two" style="margin-top:12px"><div class="field"><label>Starts (yd from tee)</label><input type="number" inputmode="numeric" id="tzStart" placeholder="e.g. 210" value="'+(f.start||"")+'"></div>'+
+      '<div class="field"><label>Ends (yd from tee)</label><input type="number" inputmode="numeric" id="tzEnd" placeholder="e.g. 285" value="'+(f.end||"")+'"></div></div>'+
       '<div class="lab" style="margin-top:0">How close to the fairway</div><div class="chipwrap">'+OFF.map(function(x){return '<button class="fchip'+(f.off===x[0]?' on':'')+'" data-to="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>'+
       '<button class="btn btn-pri btn-block" id="tzSave" style="margin-top:16px">Save</button><div class="hint" id="tzMsg" style="text-align:center"></div>');
     function keep(){f.start=+document.getElementById("tzStart").value||f.start;f.end=+document.getElementById("tzEnd").value||f.end;}
@@ -1883,13 +1976,13 @@ function openTrouble(geo){
     document.getElementById("tzSave").onclick=function(){
       var s1=+document.getElementById("tzStart").value, e1=+document.getElementById("tzEnd").value;
       if(!s1||!e1||e1<=s1){document.getElementById("tzMsg").textContent="Enter a start and a larger end distance.";return;}
-      list.push({type:f.type,side:f.side,start:s1,end:e1,off:f.off}); D.trouble[key]=list; save(); closeModal(); renderHole();};
+      list.push({type:f.type,side:f.side,start:toM(s1),end:toM(e1),off:f.off}); D.trouble[key]=list; save(); closeModal(); renderHole();};
   }
   draw();
 }
 function openMyClub(geo){
   var key=geo.key, cur=D.myClub[key]||null, par=geo.h.par;
-  var list=par===3?["5 wood","2 iron","4 iron","5 iron","6 iron","7 iron","8 iron","9 iron","PW","50°","54°","58°"]:["Driver","5 wood","2 iron","4 iron","5 iron","6 iron","7 iron"];
+  var list=par===3?nonDriver():teeClubs();
   openModal('<h3>Your club on this hole</h3><div class="hint" style="margin-top:0">Local knowledge beats the map. Your choice is remembered for this hole and tee.</div>'+
     '<div class="chipwrap" style="margin-top:10px"><button class="fchip'+(!cur?' on':'')+'" data-mc="">Auto (caddy picks)</button>'+
     list.map(function(c){return '<button class="fchip'+(cur===c?' on':'')+'" data-mc="'+c+'">'+c+'</button>';}).join("")+'</div>');
@@ -1900,33 +1993,30 @@ function liteCard(geo,d,i){
   var ML=(D.measure||{})[geo.key]||{}; if(ML.front)len=ML.front+8;
   window.__ko={key:geo.key,ko:{type:"front"}};
   var stL=d.state[i], pinL=0; if(stL.pin==="F")pinL=-8; if(stL.pin==="B")pinL=8;
-  if(par===3){var pl3=len+pinL; window.__p3plays=pl3; rows.push(["tee","Club","<b>"+clubFor(pl3,C)+"</b> · "+pl3+" m to the pin (card distance; no elevation data for this course)."]);}
+  if(par===3){var pl3=len+pinL; window.__p3plays=pl3; rows.push(["tee","Club","<b>"+clubFor(pl3,C)+"</b> · "+Y(pl3)+" yd to the pin (card distance; no elevation data for this course)."]);}
   else{
-    var opts=["Driver","5 wood","2 iron","4 iron","5 iron","6 iron","7 iron","8 iron","9 iron"], pick=null;
-    for(var k=0;k<opts.length;k++){var tot=C[opts[k]]+(ROLL[opts[k]]||4), left=len-tot;
+    var opts=teeClubs(), pick=null;
+    for(var k=0;k<opts.length;k++){var tot=C[opts[k]]+rollFor(opts[k]), left=len-tot;
       if(par===4&&left>=L.min-5){pick={club:opts[k],tot:tot,left:left};break;}
       if(par===5){pick={club:opts[k],tot:tot,left:left};break;}}
-    if(!pick){var t9=C["9 iron"]+4;pick={club:"9 iron",tot:t9,left:len-t9};}
+    if(!pick){var lc=opts[opts.length-1]||"Driver",t9=(C[lc]||0)+4;pick={club:lc,tot:t9,left:len-t9};}
     var short=par===4&&pick.club!=="Driver";
-    rows.push(["tee","Tee","<b>"+pick.club+"</b> · about "+pick.tot+" m"+(short?", which keeps you back near your "+L.club+" range rather than trying to get close.":".")]);
-    if(par===4)rows.push(["app","Approach","About <b>"+pick.left+" m</b> left: <b>"+clubFor(pick.left,C)+"</b>."]);
-    else{var lp=layupPlan(pick.left,C);rows.push(["app","Second",pick.left>C["4 iron"]+10?(pick.left+" m left. Lay up with <b>"+lp.club+"</b> to leave about <b>"+lp.leave+" m</b>"+(lp.inR?", in your "+L.club+" range.":"")):(pick.left+" m left: <b>"+clubFor(pick.left,C)+"</b> if the lie's good.")]);}
+    rows.push(["tee","Tee","<b>"+pick.club+"</b> · about "+Y(pick.tot)+" yd"+(short?", which keeps you back near your "+L.club+" range rather than trying to get close.":".")]);
+    if(par===4)rows.push(["app","Approach","About <b>"+Y(pick.left)+" yd</b> left: <b>"+clubLabel(pick.left,C)+"</b>."]);
+    else{var lp=layupPlan(pick.left,C);rows.push(["app","Second",pick.left>longIron()+10?(Y(pick.left)+" yd left. Lay up with <b>"+lp.club+"</b> to leave about <b>"+Y(lp.leave)+" yd</b>"+(lp.inR?", in your "+L.club+" range.":"")):(Y(pick.left)+" yd left: <b>"+clubLabel(pick.left,C)+"</b> if the lie's good.")]);}
   }
   var out='<div class="card hmap"><div class="hm-head"><h2 style="margin:0">Caddy</h2><span class="hint" style="margin:0">No map for this course yet</span></div>';
-  if(note)out+='<div class="hm-clubnote">'+esc(note)+'</div>';
+  if(note)out+='<div class="hm-clubnote">'+esc(ydNote(note))+'</div>';
   if(par===3)out+='<div class="hm-ctl"><div class="hm-ctl-row"><span class="hm-ctl-l">Pin</span>'+[["F","Front"],["M","Middle"],["B","Back"]].map(function(x){return '<button class="fchip sm'+((stL.pin||"M")===x[0]?' on':'')+'" data-pin="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div></div>';
   out+='<div class="hm-plan">'+rows.map(function(r){return '<div class="prow"><div class="pic">'+CICON[r[0]]+'</div><div><div class="pk">'+r[1]+'</div><div class="pv">'+r[2]+'</div></div></div>';}).join("")+'</div>';
-  if(ML.front)out+='<div class="chk"><div class="chk-h">Calibrate</div><div class="chk-ok" style="margin-top:0">Using your reading: front '+ML.front+' m; card said '+geo.len+' to the middle <button class="linkbtn" data-oclear>Clear</button></div></div>';
-  else if(window.__offOpen===geo.key)out+='<div class="chk"><div class="chk-h">Calibrate</div><div class="chk-t">Laser the <b>front of the green</b> and enter it. The caddy will adjust the read.</div><div class="chk-in"><input type="number" inputmode="numeric" id="oA" placeholder="Front (m)"><button class="btn btn-sm btn-pri" data-osave>Use</button></div></div>';
+  if(ML.front)out+='<div class="chk"><div class="chk-h">Calibrate</div><div class="chk-ok" style="margin-top:0">Using your reading: front '+Y(ML.front)+' yd; card said '+Y(geo.len)+' to the middle <button class="linkbtn" data-oclear>Clear</button></div></div>';
+  else if(window.__offOpen===geo.key)out+='<div class="chk"><div class="chk-h">Calibrate</div><div class="chk-t">Laser the <b>front of the green</b> and enter it. The caddy will adjust the read.</div><div class="chk-in"><input type="number" inputmode="numeric" id="oA" placeholder="Front (yd)"><button class="btn btn-sm btn-pri" data-osave>Use</button></div></div>';
   else out=out.replace('<span class="hint" style="margin:0">No map for this course yet</span>','<span class="hm-links"><button class="linkbtn hm-cal" data-oopen>Calibrate</button><button class="linkbtn" data-chipcard>Chip card</button></span>');
   out+='<div class="hint" style="margin-top:2px">Distance-only plan from the card and your carries. Hazards aren\'t known without a map, so use your eyes.</div></div>';
   return out;
 }
 /* Bag: editable carries */
-function renderCarries(){
-  var el=document.getElementById("carryEdit"); if(!el)return; var C=carriesNow();
-  el.innerHTML=CLUBS.map(function(k){return '<div class="cr-row"><span>'+k+'</span><input type="number" inputmode="numeric" data-carry="'+k+'" value="'+C[k]+'"><span class="cr-u">m</span></div>';}).join("");
-}
+function renderCarries(){renderBagEditor();}
 
 /* ---------------- WIND, PIN, PAR-3 MEMORY, CARRY SUGGESTIONS ---------------- */
 var WIND_INTO={calm:0,light:0.05,strong:0.12}, WIND_DOWN={calm:0,light:0.03,strong:0.07};
@@ -2047,16 +2137,16 @@ function renderSuggestions(){
   var el=document.getElementById("carrySug"); if(!el)return; var L=carrySuggestions();
   var card=document.getElementById("sugCard"); if(card)card.style.display=L.length?"":"none";
   el.innerHTML=L.length?L.map(function(x){
-    return '<div class="sug-row"><div><b>'+x.club+'</b> · '+x.n+' well-struck shots: '+x.sh+' short, '+x.lg+' long.<br>Suggested carry <b>'+x.mean+' m</b> (currently '+x.cur+' m).</div>'+
+    return '<div class="sug-row"><div><b>'+x.club+'</b> · '+x.n+' well-struck shots: '+x.sh+' short, '+x.lg+' long.<br>Suggested carry <b>'+Y(x.mean)+' yd</b> (currently '+Y(x.cur)+' yd).</div>'+
       '<div class="btn-row" style="margin-top:6px"><button class="btn btn-sm btn-pri" data-sapply="'+x.club+'" data-sval="'+x.mean+'">Apply</button><button class="btn btn-sm btn-ghost" data-sdis="'+x.club+'" data-sval="'+x.mean+'">Not now</button></div></div>';}).join(""):"";
-  el.querySelectorAll("[data-sapply]").forEach(function(b){b.onclick=function(){D.carries[b.dataset.sapply]=+b.dataset.sval;save();renderCarries();renderSuggestions();updateBagDot();};});
+  el.querySelectorAll("[data-sapply]").forEach(function(b){b.onclick=function(){setCarry(b.dataset.sapply,+b.dataset.sval);save();renderBag();updateBagDot();};});
   el.querySelectorAll("[data-sdis]").forEach(function(b){b.onclick=function(){D.sugDismiss=D.sugDismiss||{};D.sugDismiss[b.dataset.sdis]=+b.dataset.sval;save();renderSuggestions();updateBagDot();};});
 }
 function updateBagDot(){
   var L=carrySuggestions(), b=document.querySelector('nav [data-go="bag"]'); if(b)b.classList.toggle("has-dot",L.length>0);
   var n=document.getElementById("bagNotice"), t=document.getElementById("bagNoticeTxt"); if(!n||!t)return;
   n.style.display=L.length?"":"none";
-  if(L.length)t.textContent="Your recent par-3 results indicate the carry distance"+(L.length>1?"s":"")+" for "+L.map(function(x){var d=x.mean-x.cur;return x.club+" ("+(d>0?"+":"")+d+" m)";}).join(", ")+(L.length>1?" may need updating.":" may need updating.")+" Review and confirm on the Bag tab.";
+  if(L.length)t.textContent="Your recent par-3 results indicate the carry distance"+(L.length>1?"s":"")+" for "+L.map(function(x){var d=Y(x.mean)-Y(x.cur);return x.club+" ("+(d>0?"+":"")+d+" yd)";}).join(", ")+(L.length>1?" may need updating.":" may need updating.")+" Review and confirm on the Bag tab.";
 }
 document.getElementById("bagNoticeBtn").addEventListener("click",function(){go("bag");renderSuggestions();});
 
@@ -2230,7 +2320,7 @@ function renderSetup(){
     var t=b.dataset.feel,k=s.feels.indexOf(t); if(k>=0)s.feels.splice(k,1); else if(s.feels.length<3)s.feels.push(t); renderSetup();};});
   document.getElementById("suStart").onclick=startRound;
 }
-function blankHole(){return {score:null,putts:null,fir:null,gir:null,tee:null,firMiss:null,girMiss:null,pen:null,teePen:null,appOn:null,pin:null,p3club:null,strike:null,windStr:null,p3plays:null};}
+function blankHole(){return {p1line:null,p1pace:null,score:null,putts:null,fir:null,gir:null,tee:null,firMiss:null,girMiss:null,pen:null,teePen:null,appOn:null,pin:null,p3club:null,strike:null,windStr:null,p3plays:null};}
 function startRound(){
   var s=RF.setup, c=courseById(s.courseId);
   if(s.courseId==="__other"&&!s.courseName.trim()){document.getElementById("suMsg").textContent="Give the course a name first.";return;}
@@ -2276,7 +2366,7 @@ function renderHole(){
 
   var pc="";[3,4,5].forEach(function(p){pc+='<button class="'+(p===par?'on':'')+'" data-setpar="'+p+'">'+p+'</button>';});
   var h='<div class="hole-hero"><div><div class="hh-lab">Hole</div><div class="hh-num">'+n+'</div></div>'+
-    '<div class="hh-mid"><div class="hh-lab">Par</div><div class="parchips">'+pc+'</div><div class="hh-of">'+(i+1)+' of '+d.holeNums.length+lap+(geo?' · '+geo.len+' m'+(geo.si?' · SI '+geo.si:''):'')+'</div></div>'+
+    '<div class="hh-mid"><div class="hh-lab">Par</div><div class="parchips">'+pc+'</div><div class="hh-of">'+(i+1)+' of '+d.holeNums.length+lap+(geo?' · '+Y(geo.len)+' yd'+(geo.si?' · SI '+geo.si:''):'')+'</div></div>'+
     '<div class="hh-tot"><div class="hh-lab">'+(t.thru?'Thru '+t.thru:'Total')+'</div><div class="v">'+(t.thru?t.gross:'–')+'</div><div class="tp">'+(t.thru?toParStr(t.toPar):'')+'</div></div></div>';
   var dots="";d.holeNums.forEach(function(x,k){var s=d.state[k].score;
     dots+='<button class="dot'+(k===i?' cur':(s!=null?' done':''))+'" data-jump="'+k+'">'+x+'</button>';});
@@ -2288,12 +2378,12 @@ function renderHole(){
   for(var s=lo;s<=par+4;s++)sb+='<button class="sb'+(st.score===s?' on'+(s<par?' under':(s>par?' over':'')):'')+'" data-s="'+s+'">'+s+'<small>'+scoreLabel(s,par)+'</small></button>';
   h+='<div class="card hole-card"><div class="lab" style="margin-top:0">Score</div><div class="srow big">'+sb+'</div>';
   if(par===3){
-    var P3=[["5 wood","5W"],["4 iron","4i"],["5 iron","5i"],["6 iron","6i"],["7 iron","7i"],["8 iron","8i"],["9 iron","9i"],["PW","PW"],["50°","50"],["54°","54"],["58°","58"]];
+    var P3=approachClubs().map(function(k){return [k,shortName(k)];});
     h+='<div class="lab">Club hit</div><div class="srow wrap">'+P3.map(function(x){return '<button class="sb'+(st.p3club===x[0]?' on':'')+'" data-p3c="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>';
     h+='<div class="lab">Strike</div><div class="srow">'+[["good","Good"],["mis","Mishit"]].map(function(x){return '<button class="sb'+((st.strike||(st.p3club?"good":null))===x[0]?' on':'')+'" data-stk="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>';
   }
   if(par>=4){
-    h+='<div class="lab">Tee shot</div><div class="srow" data-tees>'+TEES.map(function(tt){
+    h+='<div class="lab">Tee shot</div><div class="srow wrap" data-tees>'+teeOpts().map(function(tt){
       return '<button class="sb'+(st.tee===tt[0]?' on':'')+'" data-tee="'+tt[0]+'">'+tt[2]+'</button>';}).join("")+'</div>';
     h+='<div class="lab">Fairway</div><div class="statline">'+yn("fir",st.fir)+
       '<div class="miss'+(st.fir===false?' on':'')+'">'+mb("fm","L","Left",st.firMiss)+mb("fm","S","Short",st.firMiss)+mb("fm","R","Right",st.firMiss)+'</div></div>'+
@@ -2308,7 +2398,11 @@ function renderHole(){
       mb("gm","L","Left",st.girMiss)+mb("gm","R","Right",st.girMiss)+mb("gm","S","Short",st.girMiss)+mb("gm","G","Long",st.girMiss)+'</div></div>';
   }
   var pb="";for(var p=0;p<=5;p++)pb+='<button class="sb'+(st.putts===p?' on':'')+'" data-p="'+p+'">'+p+'</button>';
-  h+='<div class="lab">Putts</div><div class="srow">'+pb+'</div>';
+  h+='<div class="lab" style="display:flex;justify-content:space-between;align-items:center">Putts<button class="linkbtn" data-puttcard style="text-transform:none;letter-spacing:0">Putt chart ›</button></div><div class="srow">'+pb+'</div>';
+  if(st.putts>=2){
+    h+='<div class="lab">First putt · line</div><div class="srow">'+mb("pl","L","Left",st.p1line)+mb("pl","O","On line",st.p1line)+mb("pl","R","Right",st.p1line)+'</div>'+
+       '<div class="lab">First putt · pace</div><div class="srow">'+mb("pp","S","Short",st.p1pace)+mb("pp","G","Good",st.p1pace)+mb("pp","L","Long",st.p1pace)+'</div>';
+  }
   var pn="";[[0,"None"],[1,"1"],[2,"2"],[3,"3+"]].forEach(function(x){pn+='<button class="sb'+(st.pen===x[0]?' on':'')+'" data-pen="'+x[0]+'">'+x[1]+'</button>';});
   h+='<div class="lab">Penalty strokes · OB, water, unplayable</div><div class="srow">'+pn+'</div></div>';
   var body=document.getElementById("pBody"); body.innerHTML=h;
@@ -2320,7 +2414,7 @@ function renderHole(){
   if(geo&&geo.h)wireCaddy(geo);
   else if(geo){var stz=D.draft.state[D.draft.idx]; document.querySelectorAll("#pBody [data-pin]").forEach(function(b){b.onclick=function(){stz.pin=b.dataset.pin==="M"?null:b.dataset.pin;save();renderHole();};});
     var oo2=document.querySelector("#pBody [data-oopen]"); if(oo2)oo2.onclick=function(){window.__offOpen=geo.key;renderHole();};
-    var os2=document.querySelector("#pBody [data-osave]"); if(os2)os2.onclick=function(){var A=parseInt(document.getElementById("oA").value,10); if(!(A>0))return; D.measure=D.measure||{}; D.measure[geo.key]={front:A,adj:true}; window.__offOpen=null; save(); renderHole();};
+    var os2=document.querySelector("#pBody [data-osave]"); if(os2)os2.onclick=function(){var A=parseInt(document.getElementById("oA").value,10); if(!(A>0))return; D.measure=D.measure||{}; D.measure[geo.key]={front:toM(A),adj:true}; window.__offOpen=null; save(); renderHole();};
     var oc2=document.querySelector("#pBody [data-oclear]"); if(oc2)oc2.onclick=function(){if(D.measure){delete D.measure[geo.key]; save(); renderHole();}};}
   document.getElementById("pPrev").disabled=(i===0);
   var nx=document.getElementById("pNext"); nx.textContent=last?"Finish round":"Next hole";
@@ -2332,6 +2426,7 @@ function renderHole(){
     if(!(par>=4?st.fir===false:st.gir===false))st.teePen=null;
     if(k==="teePen"&&st.teePen===true&&!(st.pen>=1))st.pen=1;
     if(k==="pen"&&st.pen===0&&st.teePen===true)st.teePen=false;
+    if(k==="putts"&&!(st.putts>=2)){st.p1line=null;st.p1pace=null;}
     save(); renderHole();}
   body.querySelectorAll("[data-s]").forEach(function(b){b.onclick=function(){set("score",+b.dataset.s);};});
   body.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){set("putts",+b.dataset.p);};});
@@ -2346,6 +2441,9 @@ function renderHole(){
   body.querySelectorAll("[data-ao]").forEach(function(b){b.onclick=function(){set("appOn",b.dataset.ao==="1");};});
   body.querySelectorAll("[data-fm]").forEach(function(b){b.onclick=function(){set("firMiss",b.dataset.fm);};});
   body.querySelectorAll("[data-gm]").forEach(function(b){b.onclick=function(){set("girMiss",b.dataset.gm);};});
+  body.querySelectorAll("[data-pl]").forEach(function(b){b.onclick=function(){set("p1line",b.dataset.pl);};});
+  body.querySelectorAll("[data-pp]").forEach(function(b){b.onclick=function(){set("p1pace",b.dataset.pp);};});
+  body.querySelectorAll("[data-puttcard]").forEach(function(b){b.onclick=openPuttCard;});
   body.querySelectorAll("[data-setpar]").forEach(function(b){b.onclick=function(){d.pars[i]=+b.dataset.setpar;save();renderHole();};});
   body.querySelectorAll("[data-jump]").forEach(function(b){b.onclick=function(){d.idx=+b.dataset.jump;save();renderHole();window.scrollTo(0,0);};});
   var cur=body.querySelector(".dot.cur"); if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:"nearest",inline:"center"});
@@ -2411,7 +2509,7 @@ function listJoin(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and
 function roundToCaddy(r){
   var nums=r.holeNums||(r.scores||[]).map(function(_,i){return i+1;});
   return {pars:r.pars||nums.map(function(){return 4;}),holeNums:nums,
-    state:nums.map(function(n,i){return {score:g(r.scores,i),putts:g(r.putts,i),fir:g(r.fir,i),gir:g(r.gir,i),tee:g(r.tee,i),firMiss:g(r.firMiss,i),girMiss:g(r.girMiss,i),pen:g(r.pen,i),teePen:g(r.teePen,i),appOn:g(r.appOn,i),pin:g(r.pin,i),p3club:g(r.p3club,i),strike:g(r.strike,i),windStr:g(r.windStr,i),p3plays:g(r.p3plays,i)};})};
+    state:nums.map(function(n,i){return {score:g(r.scores,i),putts:g(r.putts,i),fir:g(r.fir,i),gir:g(r.gir,i),tee:g(r.tee,i),firMiss:g(r.firMiss,i),girMiss:g(r.girMiss,i),pen:g(r.pen,i),teePen:g(r.teePen,i),appOn:g(r.appOn,i),pin:g(r.pin,i),p3club:g(r.p3club,i),strike:g(r.strike,i),windStr:g(r.windStr,i),p3plays:g(r.p3plays,i),p1line:g(r.p1line,i),p1pace:g(r.p1pace,i)};})};
 }
 function caddyRead(c){
   var MISS={S:"short",G:"long",L:"left",R:"right"};
@@ -2507,6 +2605,7 @@ function renderFinish(){
   var h='<div class="hole-hero fin"><div><div class="hh-lab">'+esc(d.courseName)+'</div><div class="hh-num">'+(t.thru?t.gross:'–')+'</div>'+
     '<div class="hh-of">'+(t.thru?toParStr(t.toPar)+' · ':'')+t.thru+' of '+d.holeNums.length+' holes scored</div></div></div>';
   h+='<div class="card">'+goalGrid(goalEval({pars:d.pars,state:d.state}))+'</div>';
+  h+=missReportHTML({pars:d.pars,state:d.state},d.editId);
   var cr=caddyRead({pars:d.pars,holeNums:d.holeNums,state:d.state});
   if(cr)h+='<div class="card"><h2>Caddy\'s read</h2><p class="caddy-p">'+esc(cr.story)+'</p>'+
     '<div class="directive"><b>Work on</b>'+esc(cr.take).replace(/\n/g,"<br>")+'</div></div>';
@@ -2530,7 +2629,7 @@ function saveDraftRound(){
   d.state.forEach(function(h,i){if(h.score!=null){gross+=h.score;parSum+=d.pars[i];played++;}});
   var round={id:d.editId||("r"+Date.now()),date:d.date,mode:d.mode,start:d.start,count:d.holeNums.length,
     holeNums:d.holeNums.slice(),holes:played,courseId:d.courseId,courseName:d.courseName,teeBox:d.teeBox,
-    scores:col("score"),putts:col("putts"),fir:col("fir"),gir:col("gir"),tee:col("tee"),firMiss:col("firMiss"),girMiss:col("girMiss"),pen:col("pen"),teePen:col("teePen"),appOn:col("appOn"),pin:col("pin"),p3club:col("p3club"),strike:col("strike"),windStr:col("windStr"),p3plays:col("p3plays"),wind:d.wind||null,
+    scores:col("score"),putts:col("putts"),fir:col("fir"),gir:col("gir"),tee:col("tee"),firMiss:col("firMiss"),girMiss:col("girMiss"),pen:col("pen"),teePen:col("teePen"),appOn:col("appOn"),pin:col("pin"),p3club:col("p3club"),strike:col("strike"),windStr:col("windStr"),p3plays:col("p3plays"),p1line:col("p1line"),p1pace:col("p1pace"),wind:d.wind||null,
     pars:d.pars.slice(),gross:gross,toPar:gross-parSum,feels:d.feels.slice(),leaks:d.leaks.slice(),notes:(d.notes||"").trim()};
   var c=courseById(d.courseId);
   if(c&&d.courseId!=="__other"){
@@ -2543,8 +2642,12 @@ function saveDraftRound(){
 }
 
 var LEAKS=["Driver","Long game","Approach","Chipping","Bunkers","Putting","Course mgmt","Mental"];
-var TEES=[["D","Driver","Driver"],["5W","5 wood","5W"],["2I","2 iron","2i"],["4I","4 iron","4i"],["IR","Iron","Iron"]];
-function teeName(c){for(var i=0;i<TEES.length;i++)if(TEES[i][0]===c)return TEES[i][1];return c;}
+var TEE_LEGACY={"D":"Driver","5W":"5 wood","2I":"2 iron","4I":"4 iron","IR":"Iron"}, LEG_CODE={"5 wood":"5W","2 iron":"2I","4 iron":"4I"};
+function teeOpts(){var out=[],tc=teeClubs(),firstIron=null;tc.forEach(function(k){var t=clubType(k);
+  if(t==="driver")out.push(["D",k,shortName(k)]); else if(t==="wood"||t==="hybrid"||t==="tee")out.push([LEG_CODE[k]||k,k,shortName(k)]); else if(t==="iron"&&!firstIron){firstIron=k;out.push([LEG_CODE[k]||k,k,shortName(k)]);}});
+  out.push(["IR","Iron","Iron"]);return out;}
+function teeName(c){var o=teeOpts();for(var i=0;i<o.length;i++)if(o[i][0]===c)return o[i][1];return TEE_LEGACY[c]||c;}
+function teeRows(seen){var o=teeOpts(),codes=o.map(function(x){return x[0];});Object.keys(seen||{}).forEach(function(c){if(codes.indexOf(c)<0&&c!=="?")o.push([c,teeName(c),c]);});return o;}
 function renderPatterns(){
   var out=document.getElementById("patternOut");
   var recent=D.rounds.slice().sort(function(a,b){return a.date<b.date?1:-1;}).slice(0,10);
@@ -2563,7 +2666,7 @@ function renderPatterns(){
     });
   });
   var rows="",dirs=[];
-  TEES.forEach(function(tt){
+  teeRows(tee).forEach(function(tt){
     var t=tee[tt[0]]; if(!t)return;
     var miss=t.n-t.hit, pct=Math.round(t.hit/t.n*100);
     rows+='<div class="pat-row"><span>'+tt[1]+'</span><span>'+pct+'% fairways · '+t.n+' tee shots'+(miss?' · misses '+t.L+'L / '+t.R+'R':'')+'</span></div>';
@@ -2575,7 +2678,7 @@ function renderPatterns(){
   });
   var dr=tee.D;
   if(dr&&dr.n>=6){
-    ["5W","2I","4I","IR"].forEach(function(c){
+    Object.keys(tee).filter(function(c){return c!=="D";}).forEach(function(c){
       var t=tee[c]; if(!t||t.n<4)return;
       var a=Math.round(t.hit/t.n*100), b=Math.round(dr.hit/dr.n*100);
       if(a-b>=15) dirs.push(['Course management', 'Your '+teeName(c).toLowerCase()+' finds '+a+'% of fairways against '+b+'% with driver. On tight holes, the '+teeName(c).toLowerCase()+' is costing you less.']);
@@ -2591,7 +2694,7 @@ function renderPatterns(){
       dirs.push(['Approach play',msg]);
     }
   }
-  TEES.forEach(function(tt){var t=tee[tt[0]]; if(t&&t.tp>=2)
+  teeRows(tee).forEach(function(tt){var t=tee[tt[0]]; if(t&&t.tp>=2)
     dirs.push(['Tee-shot penalties · '+tt[1], t.tp+' tee shots with '+tt[1].toLowerCase()+' ended in a penalty over the last '+recent.length+' rounds. That\'s shots gone before the hole starts — on tight holes, the fairway-finder.']);
     else if(t&&t.pen>=3&&recent.length>=2)
     dirs.push(['Penalties · '+tt[1], t.pen+' penalty strokes on holes you teed off with '+tt[1].toLowerCase()+' across '+recent.length+' rounds — about '+(Math.round(t.pen/recent.length*10)/10)+' a round. Where there\'s OB or water, a fairway-finder off the tee is the cheaper shot.']);});
@@ -2748,6 +2851,7 @@ function openRoundSummary(id){
   var h='<div class="hole-hero fin"><div><div class="hh-lab">'+esc(name||"")+'</div><div class="hh-num">'+r.gross+'</div>'+
     '<div class="hh-of">'+toParStr(r.toPar)+' · '+esc(holesTxt)+' · '+esc(fmtDate(r.date))+'</div></div></div>';
   h+='<div class="card">'+goalGrid(goalEval(d))+'</div>';
+  h+=missReportHTML(d,r.id);
   var cr=caddyRead({pars:d.pars,holeNums:d.holeNums,state:d.state});
   if(cr)h+='<div class="card"><h2>Caddy\'s read</h2><p class="caddy-p">'+esc(cr.story)+'</p><div class="directive"><b>Work on</b>'+esc(cr.take).replace(/\n/g,"<br>")+'</div></div>';
   h+='<div class="card"><h2>Scorecard</h2>'+cardTable(false,d)+'</div>';
@@ -2823,7 +2927,7 @@ var LADDER=[
 ];
 var LONG=[
   {t:"5 wood · off the deck & tee",tag:"195–210m deck · 205–220m tee",pts:["Ball forward, sweep it — the long shaft does the work, don't add effort.","Smooth tempo is the whole game; the Ventus Blue stiff suits it perfectly.","Off the deck for max carry and soft landings; off a tee on long par 4s."]},
-  {t:"2 iron · tee only",tag:"Low tee · sweep it",pts:["Fingertip-high tee, ball just forward of centre. Sweep the ball off and leave the tee in the ground.","On 14 Nov the path was −6° with a steep attack, carrying about 175 m and missing both ways. Until the path improves, it isn't automatically the safe club.","Drill: towel 15 cm outside and 25 cm behind the ball (see Drills). Target attack angle −2° to −3°."]}
+  {t:"2 iron · tee only",tag:"Low tee · sweep it",pts:["Fingertip-high tee, ball just forward of centre. Sweep the ball off and leave the tee in the ground.","On 14 Nov the path was −6° with a steep attack, carrying about 190 yd and missing both ways. Until the path improves, it isn't automatically the safe club.","Drill: towel 15 cm outside and 25 cm behind the ball (see Drills). Target attack angle −2° to −3°."]}
 ];
 var C_BAD="#ff6b4a", C_GOOD="#22b07d";
 var DRILLS=[
@@ -2992,26 +3096,6 @@ var BAG_ROWS=[
   ["Putter","Odyssey Ai-ONE Jailbird Mini"],
   ["Ball","Srixon Z-Star"]
 ];
-document.getElementById("carrySave").addEventListener("click",function(){
-  document.querySelectorAll("[data-carry]").forEach(function(inp){var v=parseInt(inp.value,10);if(v>0)D.carries[inp.dataset.carry]=v;});save();flash(this,"Saved");});
-document.getElementById("carryReset").addEventListener("click",function(){D.carries={};save();renderCarries();});
-document.getElementById("laySave").addEventListener("click",function(){
-  var mn=parseInt(document.getElementById("layMin").value,10),mx=parseInt(document.getElementById("layMax").value,10);
-  if(!(mn>0&&mx>mn)){flash(this,"From must be less than To");return;}
-  D.layup={club:document.getElementById("layClub").value,min:mn,max:mx};save();flash(this,"Saved");});
-function renderLayup(){var L=layupNow();
-  document.getElementById("layClub").innerHTML=["7 iron","8 iron","9 iron","PW","50°","54°","58°"].map(function(k){return '<option'+(k===L.club?' selected':'')+'>'+k+'</option>';}).join("");
-  document.getElementById("layMin").value=L.min; document.getElementById("layMax").value=L.max;}
-function renderBag(){
-  renderCarries(); renderLayup(); renderSuggestions();
-  document.getElementById("ladderTbl").innerHTML=LADDER_ROWS.map(function(r){
-    return '<tr><td class="club-nm">'+esc(r[0])+'</td><td class="num">'+esc(r[1])+'</td></tr>';
-  }).join("");
-  document.getElementById("bagTbl").innerHTML=BAG_ROWS.map(function(r){
-    return '<tr><td class="club-nm">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';
-  }).join("");
-}
-
 /* ---------------- MORE: courses ---------------- */
 document.getElementById("moreTabs").addEventListener("click",function(e){
   var b=e.target.closest(".subtab");if(!b)return;
@@ -3137,7 +3221,7 @@ document.getElementById("gSave").addEventListener("click",function(){
   [["gScore","score"],["gHcp","hcp"],["gPen","pen"],["gDbl","dbl"],["gGir","gir"],["gFir","fir"],["gPutts","putts"],["gThree","three"],["gUd","ud"]].forEach(function(p){var v=parseFloat(document.getElementById(p[0]).value);if(!isNaN(v))G[p[1]]=v;});
   G.live=document.getElementById("gLive").checked; save(); renderToday(); flash(this,"Saved");
 });
-document.getElementById("gLive").addEventListener("change",function(){goals().live=this.checked;save();});
+document.getElementById("gLive").addEventListener("change",function(){goals().live=this.checked;save();renderToday();});
 document.getElementById("gReset").addEventListener("click",function(){D.goals=JSON.parse(JSON.stringify(GOAL_DEFAULTS));save();renderSettings();renderToday();});
 document.getElementById("saveProfile").addEventListener("click",function(){
   D.profile.name=document.getElementById("setName").value.trim()||"Tom's Golf";
@@ -3146,6 +3230,12 @@ document.getElementById("saveProfile").addEventListener("click",function(){
   save(); renderToday(); flash(this,"Saved");
 });
 document.getElementById("setTheme").addEventListener("change",function(){D.theme=this.value;save();applyTheme();});
+/* live save: settings apply the moment you type, no Save tap needed */
+["setName","setHome","setStart"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){
+  D.profile.name=document.getElementById("setName").value.trim()||"Tom's Golf"; D.profile.home=document.getElementById("setHome").value.trim();
+  var s=parseFloat(document.getElementById("setStart").value); if(!isNaN(s))D.profile.startIndex=s; save(); renderToday();});});
+[["gScore","score"],["gHcp","hcp"],["gPen","pen"],["gDbl","dbl"],["gGir","gir"],["gFir","fir"],["gPutts","putts"],["gThree","three"],["gUd","ud"]].forEach(function(p){
+  document.getElementById(p[0]).addEventListener("input",function(){var v=parseFloat(this.value);if(!isNaN(v)){goals()[p[1]]=v;save();renderToday();}});});
 document.getElementById("exportData").addEventListener("click",function(){
   var blob=new Blob([JSON.stringify(D,null,2)],{type:"application/json"});
   var url=URL.createObjectURL(blob); var a=document.createElement("a");
@@ -3163,6 +3253,7 @@ document.getElementById("importFile").addEventListener("change",function(e){
 });
 function load2fix(){ /* ensure shape after import */
   var f=freshData(); for(var k in f){ if(D[k]==null)D[k]=f[k]; }
+  bag(); puttData(); if(!D.bagExtra)D.bagExtra={putter:"",ball:""};
 }
 document.getElementById("resetData").addEventListener("click",function(){
   openConfirm("Erase ALL rounds, notes and settings on this device? This can't be undone.",function(){
@@ -3181,9 +3272,361 @@ function openConfirm(msg,onYes){
 }
 function flash(btn,txt){var o=btn.textContent;btn.textContent=txt;setTimeout(function(){btn.textContent=o;},1200);}
 
+/* =====================================================================
+   TOM'S ADDITIONS: editable bag, wedge partials, putting, miss tracking
+   Distances are stored in metres internally (course maps are metric)
+   and shown/entered in yards everywhere.
+   ===================================================================== */
+var CLUB_TYPES=[["driver","Driver"],["wood","Wood"],["hybrid","Hybrid"],["tee","Tee iron"],["iron","Iron"],["wedge","Wedge"]];
+var BAG_DEFAULT=[
+  {name:"Driver",type:"driver",carry:228,spec:"TaylorMade M3 9.5° · Ventus TR 5-S"},
+  {name:"5 wood",type:"wood",carry:212,spec:"TaylorMade Qi10 · Ventus Blue S"},
+  {name:"2 iron",type:"tee",carry:207,spec:"Takomo"},
+  {name:"4 iron",type:"iron",carry:190,spec:"Mizuno Pro Fli-Hi 21.5°"},
+  {name:"5 iron",type:"iron",carry:175,spec:"Mizuno Pro 225"},
+  {name:"6 iron",type:"iron",carry:165,spec:"Mizuno Pro 225"},
+  {name:"7 iron",type:"iron",carry:150,spec:"Mizuno Pro 225"},
+  {name:"8 iron",type:"iron",carry:140,spec:"Mizuno Pro 225"},
+  {name:"9 iron",type:"iron",carry:129,spec:"Mizuno Pro 225"},
+  {name:"PW",type:"wedge",carry:116,tq:null,half:null,spec:"Mizuno Pro 225 · 44°"},
+  {name:"50°",type:"wedge",carry:100,tq:null,half:null,spec:"Vokey SM9 F grind"},
+  {name:"54°",type:"wedge",carry:85,tq:null,half:null,spec:"Vokey SM9 D grind"},
+  {name:"58°",type:"wedge",carry:70,tq:null,half:null,spec:"Vokey SM9 M grind"}
+];
+var TM_DEFAULT="Driver: spin 2,200–2,600 rpm · launch 12–14° · smash > 1.45\n5 wood / long iron: shallow sweep, watch attack angle\n7 iron: tight carry spread";
+function bag(){
+  if(!D.bag||!D.bag.length){
+    D.bag=BAG_DEFAULT.map(function(c){var o=JSON.parse(JSON.stringify(c)); if(D.carries&&D.carries[c.name]!=null)o.carry=D.carries[c.name]; return o;});
+  }
+  return D.bag;
+}
+function bagSorted(){return bag().filter(function(c){return c.name&&c.carry>0;}).slice().sort(function(a,b){return b.carry-a.carry;});}
+function bagNames(f){return bagSorted().filter(f||function(){return true;}).map(function(c){return c.name;});}
+function clubObj(k){var b=bag();for(var i=0;i<b.length;i++)if(b[i].name===k)return b[i];return null;}
+function clubType(k){var c=clubObj(k);return c?c.type:null;}
+function teeClubs(){return bagNames(function(c){return c.type!=="wedge";});}
+function nonDriver(){return bagNames(function(c){return c.type!=="driver";});}
+function approachClubs(){return bagNames(function(c){return c.type!=="driver"&&c.type!=="tee";});}
+function fairwayFinders(){return bagNames(function(c){return c.type==="tee"||c.type==="hybrid"||c.type==="iron";}).slice(0,2);}
+function longestOf(types){var L=bagSorted().filter(function(c){return types.indexOf(c.type)>=0;})[0];return L?L.carry:null;}
+function maxApproach(){return longestOf(["wood","hybrid","iron","wedge"])||180;}
+function longIron(){return longestOf(["hybrid","iron"])||longestOf(["wood"])||170;}
+function rollFor(k){var t=clubType(k),c=carriesNow()[k]||0;
+  if(t==="driver")return 15; if(t==="wood")return 12; if(t==="hybrid")return 9; if(t==="tee"||t==="iron")return Math.max(2,Math.round((c-110)/10)); return 3;}
+function setCarry(name,m){bag().forEach(function(c){if(c.name===name)c.carry=m;});}
+/* wedge partials: full, 3/4, 1/2 — the caddy uses these for short approaches */
+function clubLabel(d,C){
+  var wedges=bag().filter(function(c){return c.type==="wedge"&&c.name&&c.carry>0;});
+  var top=wedges.reduce(function(m,c){return Math.max(m,c.carry);},0);
+  if(!wedges.length||d>top+3)return clubFor(d,C);
+  var best=null;
+  wedges.forEach(function(c){[["carry",""],["tq"," ¾ swing"],["half"," ½ swing"]].forEach(function(p){var v=c[p[0]]; if(!(v>0))return;
+    var diff=Math.abs(v-d)+(p[1]?2.5:0); if(!best||diff<best.diff)best={txt:c.name+p[1],diff:diff};});});
+  return best?best.txt:clubFor(d,C);
+}
+
+/* ---------------- BAG UI ---------------- */
+function bagSort(){D.bag.sort(function(a,b){return (b.carry||0)-(a.carry||0);});}
+function renderBagEditor(){
+  var el=document.getElementById("bagEdit"); if(!el)return;
+  el.innerHTML=bag().map(function(c,i){
+    return '<div class="be-row">'+
+      '<input type="text" class="be-name" data-bi="'+i+'" data-bk="name" value="'+esc(c.name)+'" placeholder="Club name">'+
+      '<select class="be-type" data-bi="'+i+'" data-bk="type">'+CLUB_TYPES.map(function(t){return '<option value="'+t[0]+'"'+(c.type===t[0]?' selected':'')+'>'+t[1]+'</option>';}).join("")+'</select>'+
+      '<span class="be-carry"><input type="number" inputmode="numeric" data-bi="'+i+'" data-bk="carry" value="'+(c.carry>0?Y(c.carry):"")+'" placeholder="–"><span class="cr-u">yd</span></span>'+
+      '<button class="be-del" data-bdel="'+i+'" aria-label="Remove '+esc(c.name)+'">×</button>'+
+      '<input type="text" class="be-spec" data-bi="'+i+'" data-bk="spec" value="'+esc(c.spec||"")+'" placeholder="Model · loft · shaft (optional)">'+
+    '</div>';}).join("");
+  var X=D.bagExtra||{};
+  document.getElementById("bagPutter").value=X.putter||""; document.getElementById("bagBall").value=X.ball||"";
+}
+function readBagField(inp){
+  var c=bag()[+inp.dataset.bi], k=inp.dataset.bk; if(!c)return;
+  if(k==="carry"){var v=parseFloat(inp.value); c.carry=v>0?toM(v):null;}
+  else if(k==="type"){c.type=inp.value; if(c.type!=="wedge"){delete c.tq;delete c.half;}}
+  else c[k]=inp.value.trim();
+}
+(function(){
+  var el=document.getElementById("bagEdit");
+  el.addEventListener("input",function(e){var t=e.target; if(!t.dataset.bk)return; var old=bag()[+t.dataset.bi].name; readBagField(t);
+    if(t.dataset.bk==="name"&&old&&old!==bag()[+t.dataset.bi].name){var nw=bag()[+t.dataset.bi].name;
+      Object.keys(D.myClub||{}).forEach(function(k){if(D.myClub[k]===old)D.myClub[k]=nw;}); if(D.layup&&D.layup.club===old)D.layup.club=nw;}
+    save(); renderLadder(); renderWedges(); renderLayup();});
+  el.addEventListener("change",function(e){var t=e.target; if(!t.dataset.bk)return; if(t.dataset.bk==="carry"||t.dataset.bk==="type"){bagSort(); save(); renderBag();}});
+  el.addEventListener("click",function(e){var b=e.target.closest("[data-bdel]"); if(!b)return; var c=bag()[+b.dataset.bdel];
+    openConfirm("Remove "+(c&&c.name?c.name:"this club")+" from your bag?",function(){D.bag.splice(+b.dataset.bdel,1); save(); renderBag();});});
+  document.getElementById("bagAdd").addEventListener("click",function(){D.bag.push({name:"",type:"iron",carry:null,spec:""}); save(); renderBag();
+    var ins=document.querySelectorAll("#bagEdit .be-name"); if(ins.length)ins[ins.length-1].focus();});
+  document.getElementById("bagReset").addEventListener("click",function(){openConfirm("Reset your bag to the starter set? Your clubs and carries will be replaced.",function(){D.bag=null;D.carries={};bag();save();renderBag();});});
+  ["bagPutter","bagBall"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){D.bagExtra=D.bagExtra||{}; D.bagExtra[id==="bagPutter"?"putter":"ball"]=this.value; save();});});
+  document.getElementById("tmNotes").addEventListener("input",function(){D.tmNotes=this.value;save();});
+  document.getElementById("bagTabs").addEventListener("click",function(e){var b=e.target.closest(".subtab"); if(!b)return;
+    this.querySelectorAll(".subtab").forEach(function(x){x.classList.toggle("on",x===b);});
+    document.querySelectorAll("#s-bag > .sub-pane").forEach(function(p){p.classList.remove("on");});
+    document.getElementById("b-"+b.dataset.b).classList.add("on"); if(b.dataset.b==="putting")renderPutting();});
+  document.getElementById("laySave").addEventListener("click",function(){
+    var mn=parseInt(document.getElementById("layMin").value,10),mx=parseInt(document.getElementById("layMax").value,10);
+    if(!(mn>0&&mx>mn)){flash(this,"From must be less than To");return;}
+    D.layup={club:document.getElementById("layClub").value,min:toM(mn),max:toM(mx)};save();flash(this,"Saved");});
+  var wl=document.getElementById("wedgeEdit");
+  wl.addEventListener("input",function(e){var t=e.target; if(!t.dataset.wk)return; var c=bag()[+t.dataset.wi]; if(!c)return; var v=parseFloat(t.value);
+    c[t.dataset.wk]=v>0?toM(v):null; save(); renderLadder();});
+  wl.addEventListener("change",function(e){if(e.target.dataset.wk==="carry"){bagSort();save();renderBag();}});
+})();
+function renderLayup(){var L=layupNow(), list=approachClubs().slice(-7);
+  if(list.indexOf(L.club)<0)list.push(L.club);
+  document.getElementById("layClub").innerHTML=list.map(function(k){return '<option'+(k===L.club?' selected':'')+'>'+esc(k)+'</option>';}).join("");
+  document.getElementById("layMin").value=Y(L.min); document.getElementById("layMax").value=Y(L.max);}
+function renderWedges(){
+  var el=document.getElementById("wedgeEdit"); if(!el)return;
+  var rows=[]; bag().forEach(function(c,i){if(c.type==="wedge")rows.push([c,i]);});
+  rows.sort(function(a,b){return (b[0].carry||0)-(a[0].carry||0);});
+  if(!rows.length){el.innerHTML='<div class="empty">No wedges in your bag. Set a club\'s type to Wedge on the Clubs tab.</div>';return;}
+  if(document.activeElement&&el.contains(document.activeElement))return;
+  el.innerHTML='<div class="we-row we-h"><span>Wedge</span><span>Full</span><span>¾</span><span>½</span></div>'+rows.map(function(r){var c=r[0],i=r[1];
+    function inp(k){return '<input type="number" inputmode="numeric" data-wi="'+i+'" data-wk="'+k+'" value="'+(c[k]>0?Y(c[k]):"")+'" placeholder="–">';}
+    return '<div class="we-row"><span class="we-n">'+esc(c.name||"(no name)")+'</span>'+inp("carry")+inp("tq")+inp("half")+'</div>';}).join("");
+}
+function renderLadder(){
+  var rows=[];
+  bag().forEach(function(c){if(!c.name||!(c.carry>0))return; rows.push({n:c.name,v:c.carry,full:true,t:c.type});
+    if(c.type==="wedge"){if(c.tq>0)rows.push({n:c.name+" ¾",v:c.tq}); if(c.half>0)rows.push({n:c.name+" ½",v:c.half});}});
+  rows.sort(function(a,b){return b.v-a.v;});
+  document.getElementById("ladderTbl").innerHTML=rows.length?rows.map(function(r){
+    return '<tr'+(r.full?'':' class="lad-part"')+'><td class="club-nm">'+esc(r.n)+(r.t==="tee"?' <span class="hint" style="margin:0">tee</span>':'')+'</td><td class="num">'+Y(r.v)+' yd</td></tr>';}).join(""):
+    '<tr><td colspan="2" class="empty">Add carries on the Clubs tab.</td></tr>';
+}
+function renderBag(){
+  renderBagEditor(); renderLayup(); renderSuggestions(); renderLadder(); renderWedges();
+  var tm=document.getElementById("tmNotes"); if(tm&&document.activeElement!==tm)tm.value=D.tmNotes!=null?D.tmNotes:TM_DEFAULT;
+  if(document.getElementById("b-putting").classList.contains("on"))renderPutting();
+}
+
+/* ---------------- PUTTING ---------------- */
+var PUTT_THOUGHTS_DEFAULT=[
+  {title:"Speed first",note:"Most three-putts are a pace problem, not a line problem. On lag putts pick a spot 12–18 in past the hole and roll it there."},
+  {title:"Rock the shoulders",note:"Arms and putter move as one triangle. Hands and wrists stay quiet."},
+  {title:"Same tempo, every length",note:"Back and through take the same time on every putt. A longer putt gets a longer stroke, not a harder hit."},
+  {title:"Through at least as long as back",note:"Never decelerate. Let the follow-through match or slightly beat the backstroke."},
+  {title:"Eyes over the line",note:"Eyes over or just inside the ball-to-target line. Check it once in setup, then trust it."},
+  {title:"Roll it over a spot",note:"Pick a mark a few inches in front on your start line. Aim the face at that, not the hole."},
+  {title:"Listen, don't look",note:"Head still until the ball has gone. On short putts, wait to hear it drop."},
+  {title:"Look at the hole on practice strokes",note:"For lag putts, make your rehearsal strokes while looking at the hole so your eyes set the distance."}
+];
+var PUTT_STROKES_DEFAULT=[
+  {back:"2 in",thru:"2 in",dist:null},
+  {back:"4 in",thru:"4 in",dist:null},
+  {back:"Inside back foot",thru:"Inside front foot",dist:null},
+  {back:"Back foot",thru:"Front foot",dist:null},
+  {back:"Outside back foot",thru:"Outside front foot",dist:null}
+];
+var PUNIT={ft:"ft",yd:"yd",pc:"paces"};
+function puttData(){if(!D.putt)D.putt={}; var P=D.putt;
+  if(!P.thoughts)P.thoughts=JSON.parse(JSON.stringify(PUTT_THOUGHTS_DEFAULT));
+  if(!P.strokes)P.strokes=JSON.parse(JSON.stringify(PUTT_STROKES_DEFAULT));
+  if(!P.unit)P.unit="ft"; if(P.where==null)P.where=""; return P;}
+function strokeLabel(r){return (r.back||"?")+" → "+(r.thru||"?");}
+function puttFind(d){
+  var P=puttData(), u=PUNIT[P.unit], rows=P.strokes.filter(function(r){return r.dist>0;}).slice().sort(function(a,b){return a.dist-b.dist;});
+  if(!rows.length)return "Fill in a few distances first, then type a putt length here.";
+  if(!(d>0))return "Type a putt length to see which stroke to use.";
+  for(var i=0;i<rows.length;i++)if(Math.abs(rows[i].dist-d)<=Math.max(0.5,rows[i].dist*0.08))return "<b>"+esc(strokeLabel(rows[i]))+"</b> ("+rows[i].dist+" "+u+").";
+  if(d<rows[0].dist)return "Shorter than your smallest stroke: go a little shorter than <b>"+esc(strokeLabel(rows[0]))+"</b> ("+rows[0].dist+" "+u+").";
+  var L=rows[rows.length-1]; if(d>L.dist)return "Longer than your biggest stroke: go past <b>"+esc(strokeLabel(L))+"</b> ("+L.dist+" "+u+"). Worth adding a longer length to the chart.";
+  for(var j=0;j<rows.length-1;j++){var a=rows[j],b=rows[j+1]; if(d>a.dist&&d<b.dist){var f=(d-a.dist)/(b.dist-a.dist);
+    if(f<0.3)return "A touch more than <b>"+esc(strokeLabel(a))+"</b> ("+a.dist+" "+u+").";
+    if(f>0.7)return "A touch less than <b>"+esc(strokeLabel(b))+"</b> ("+b.dist+" "+u+").";
+    return "Halfway between <b>"+esc(strokeLabel(a))+"</b> ("+a.dist+") and <b>"+esc(strokeLabel(b))+"</b> ("+b.dist+" "+u+").";}}
+  return "";
+}
+function strokeTableRO(){var P=puttData(), u=PUNIT[P.unit], rows=P.strokes.filter(function(r){return r.back||r.thru;}).slice().sort(function(a,b){return (a.dist||999)-(b.dist||999);});
+  return '<table class="tbl"><thead><tr><th>Back</th><th>Through</th><th style="text-align:right">'+u+'</th></tr></thead><tbody>'+
+    rows.map(function(r){return '<tr><td>'+esc(r.back)+'</td><td>'+esc(r.thru)+'</td><td class="num">'+(r.dist>0?r.dist:'–')+'</td></tr>';}).join("")+'</tbody></table>';}
+function renderPutting(){
+  var P=puttData(), el=document.getElementById("puttStrokes"); if(!el)return;
+  document.getElementById("puttWhere").value=P.where||"";
+  document.getElementById("puttUnit").innerHTML=Object.keys(PUNIT).map(function(k){return '<button class="fchip sm'+(P.unit===k?' on':'')+'" data-pu="'+k+'">'+PUNIT[k]+'</button>';}).join("");
+  el.innerHTML='<div class="ps-h"><span>Backstroke → through</span><span>'+PUNIT[P.unit]+'</span></div>'+P.strokes.map(function(r,i){
+    return '<div class="ps-row"><input class="ps-b" type="text" list="puttLens" data-si="'+i+'" data-sk="back" value="'+esc(r.back)+'" placeholder="Back, e.g. 2 in">'+
+      '<input class="ps-t" type="text" list="puttLens" data-si="'+i+'" data-sk="thru" value="'+esc(r.thru)+'" placeholder="Through, e.g. 2 in">'+
+      '<input class="ps-d" type="number" inputmode="decimal" step="0.5" data-si="'+i+'" data-sk="dist" value="'+(r.dist>0?r.dist:"")+'" placeholder="–">'+
+      '<button class="be-del" data-sdel="'+i+'" aria-label="Remove">×</button></div>';}).join("");
+  renderPuttThoughts(); renderPuttMiss();
+  document.getElementById("puttFindOut").innerHTML=puttFind(parseFloat(document.getElementById("puttFindIn").value));
+}
+function renderPuttThoughts(){var v=document.getElementById("puttThoughts"), T=puttData().thoughts; if(!v)return;
+  v.innerHTML=T.length?T.map(function(f,i){return '<div class="feel"><div class="num">'+(i+1)+'</div><div><div class="feel-title">'+esc(f.title)+'</div><div class="feel-note">'+esc(f.note)+'</div></div></div>';}).join(""):
+    '<div class="empty">No putting thoughts yet. Tap Edit to add what works for you.</div>';}
+function renderPuttMiss(){var el=document.getElementById("puttMissOut"); if(!el)return; var M=missData(missRounds(10));
+  if(!M.putt.ln&&!M.putt.pn){el.innerHTML='<div class="hint" style="margin:0">Log the line and pace of your first putt on the hole screen (it appears when you take 2+ putts). Your pattern shows here and on the Misses tab.</div>';return;}
+  el.innerHTML=puttBars(M)+aimTips(M).filter(function(t){return t[0].indexOf("Putt")===0;}).map(function(t){return '<div class="directive"><b>'+esc(t[0])+'</b>'+esc(t[1])+'</div>';}).join("");}
+(function(){
+  var el=document.getElementById("puttStrokes");
+  el.addEventListener("input",function(e){var t=e.target; if(!t.dataset.sk)return; var r=puttData().strokes[+t.dataset.si]; if(!r)return;
+    if(t.dataset.sk==="dist"){var v=parseFloat(t.value); r.dist=v>0?v:null;} else r[t.dataset.sk]=t.value;
+    save(); document.getElementById("puttFindOut").innerHTML=puttFind(parseFloat(document.getElementById("puttFindIn").value));});
+  el.addEventListener("click",function(e){var b=e.target.closest("[data-sdel]"); if(!b)return; puttData().strokes.splice(+b.dataset.sdel,1); save(); renderPutting();});
+  document.getElementById("puttAdd").addEventListener("click",function(){puttData().strokes.push({back:"",thru:"",dist:null}); save(); renderPutting();
+    var ins=document.querySelectorAll('#puttStrokes [data-sk="back"]'); if(ins.length)ins[ins.length-1].focus();});
+  document.getElementById("puttSort").addEventListener("click",function(){puttData().strokes.sort(function(a,b){return (a.dist||999)-(b.dist||999);}); save(); renderPutting();});
+  document.getElementById("puttWhere").addEventListener("input",function(){puttData().where=this.value; save();});
+  document.getElementById("puttUnit").addEventListener("click",function(e){var b=e.target.closest("[data-pu]"); if(!b)return; puttData().unit=b.dataset.pu; save(); renderPutting();});
+  document.getElementById("puttFindIn").addEventListener("input",function(){document.getElementById("puttFindOut").innerHTML=puttFind(parseFloat(this.value));});
+  document.getElementById("puttThoughtsEdit").addEventListener("click",function(){openListEditor("Putting thoughts",puttData().thoughts,"Add a thought",function(){save();renderPuttThoughts();});});
+  document.getElementById("puttThoughtsReset").addEventListener("click",function(){openConfirm("Bring back the starter putting thoughts? Yours will be replaced.",function(){puttData().thoughts=JSON.parse(JSON.stringify(PUTT_THOUGHTS_DEFAULT));save();renderPuttThoughts();});});
+})();
+function openListEditor(title,arr,addLabel,onDone){
+  function collect(){document.querySelectorAll("#modal [data-li]").forEach(function(el){var i=+el.dataset.li; if(arr[i])arr[i][el.dataset.k]=el.value;});}
+  function draw(){
+    openModal('<h3>'+esc(title)+'</h3>'+arr.map(function(f,i){
+      return '<div class="card" style="padding:12px"><div class="field"><label>'+(i+1)+'</label><input type="text" data-li="'+i+'" data-k="title" value="'+esc(f.title)+'" placeholder="Short cue"></div>'+
+        '<div class="field" style="margin-bottom:8px"><textarea data-li="'+i+'" data-k="note" placeholder="Why it works / what to feel">'+esc(f.note)+'</textarea></div>'+
+        '<div class="btn-row"><button class="btn btn-sm btn-ghost" data-lup="'+i+'"'+(i===0?' disabled':'')+'>Move up</button><button class="btn btn-sm btn-danger" data-ldel="'+i+'">Remove</button></div></div>';}).join("")+
+      '<button class="btn btn-block" id="lAdd" style="margin:6px 0 12px">'+esc(addLabel)+'</button><button class="btn btn-pri btn-block" id="lDone">Done</button>');
+    document.getElementById("lAdd").onclick=function(){collect();arr.push({title:"",note:""});draw();var t=document.querySelectorAll('#modal [data-k="title"]');if(t.length)t[t.length-1].focus();};
+    document.querySelectorAll("#modal [data-ldel]").forEach(function(b){b.onclick=function(){collect();arr.splice(+b.dataset.ldel,1);draw();};});
+    document.querySelectorAll("#modal [data-lup]").forEach(function(b){b.onclick=function(){collect();var i=+b.dataset.lup;if(i>0){var x=arr[i];arr[i]=arr[i-1];arr[i-1]=x;}draw();};});
+    document.getElementById("lDone").onclick=function(){collect();for(var i=arr.length-1;i>=0;i--)if(!(arr[i].title||"").trim()&&!(arr[i].note||"").trim())arr.splice(i,1);closeModal();onDone();};
+  }
+  draw();
+}
+function openPuttCard(){
+  var P=puttData();
+  openModal('<div class="cc-modal-h"><h3 style="margin:0">Putt chart</h3><button class="linkbtn" onclick="closeModal()">Close</button></div>'+
+    (P.where?'<div class="hint" style="margin-top:0">Measured on: '+esc(P.where)+'</div>':'')+strokeTableRO()+
+    '<div class="field" style="margin-top:12px"><label>Putt length ('+PUNIT[P.unit]+')</label><input type="number" inputmode="decimal" id="pcFind" placeholder="e.g. 20"></div>'+
+    '<div class="pill-note" id="pcOut">'+puttFind(NaN)+'</div>'+
+    (P.thoughts.length?'<div class="lab">Putting thoughts</div>'+P.thoughts.slice(0,4).map(function(t,i){return '<div class="pc-th"><b>'+(i+1)+'</b> '+esc(t.title)+'</div>';}).join(""):''));
+  document.getElementById("pcFind").oninput=function(){document.getElementById("pcOut").innerHTML=puttFind(parseFloat(this.value));};
+}
+
+/* ---------------- MISS TRACKING ---------------- */
+function missRounds(n){var rs=D.rounds.slice().sort(function(a,b){return a.date<b.date?1:-1;}); return (n?rs.slice(0,n):rs).map(roundToCaddy);}
+function missData(list){
+  var M={tee:{n:0,hit:0,L:0,R:0,S:0,clubs:{}},app:{n:0,hit:0,L:0,R:0,S:0,G:0},putt:{ln:0,L:0,O:0,R:0,pn:0,S:0,G:0,Lg:0},rounds:list.length};
+  list.forEach(function(c){c.state.forEach(function(h,i){var par=c.pars[i]||4;
+    if(par>=4&&h.fir!=null){M.tee.n++; var code=h.tee||"?", cl=M.tee.clubs[code]=M.tee.clubs[code]||{n:0,hit:0,L:0,R:0,S:0}; cl.n++;
+      if(h.fir){M.tee.hit++;cl.hit++;} else if(h.firMiss){M.tee[h.firMiss]++;cl[h.firMiss]++;}}
+    if(h.gir!=null){M.app.n++; if(h.gir)M.app.hit++; else if(h.girMiss)M.app[h.girMiss]++;}
+    if(h.p1line){M.putt.ln++; M.putt[h.p1line==="L"?"L":(h.p1line==="R"?"R":"O")]++;}
+    if(h.p1pace){M.putt.pn++; M.putt[h.p1pace==="S"?"S":(h.p1pace==="L"?"Lg":"G")]++;}
+  });});
+  return M;
+}
+function pct(a,b){return b?Math.round(a/b*100):0;}
+function sideBias(L,R,min){var t=L+R; if(t<(min||4))return null; if(R/t>=0.6)return {side:"R",p:pct(R,t),n:t}; if(L/t>=0.6)return {side:"L",p:pct(L,t),n:t}; return null;}
+function aimTips(M,min){min=min||4; var tips=[], W={L:"left",R:"right"}, O={L:"right",R:"left"};
+  var tb=sideBias(M.tee.L,M.tee.R,min);
+  if(tb)tips.push(["Tee shots",tb.p+"% of your sideways tee misses go "+W[tb.side]+" ("+(tb.side==="R"?M.tee.R:M.tee.L)+" of "+tb.n+"). Aim down the "+O[tb.side]+"-centre of the fairway so the miss stays in play."]);
+  var am=M.app.L+M.app.R+M.app.S+M.app.G;
+  if(am>=min){ if(M.app.S/am>=0.5)tips.push(["Approach length",pct(M.app.S,am)+"% of missed greens finish short. Take one more club, or aim at the back half of the green."]);
+    else if(M.app.G/am>=0.5)tips.push(["Approach length",pct(M.app.G,am)+"% of missed greens finish long. Club down, or aim at the front half."]);}
+  var ab=sideBias(M.app.L,M.app.R,min);
+  if(ab)tips.push(["Approach line",ab.p+"% of your sideways green misses go "+W[ab.side]+". Aim at the "+O[ab.side]+" half of the green."]);
+  var pb=sideBias(M.putt.L,M.putt.R,min);
+  if(pb)tips.push(["Putting line",pb.p+"% of first putts that miss sideways go "+W[pb.side]+". Start it a touch further "+O[pb.side]+", and check the face is square at address."]);
+  var pm=M.putt.S+M.putt.Lg;
+  if(pm>=min){ if(M.putt.S/pm>=0.6)tips.push(["Putting pace",pct(M.putt.S,pm)+"% of badly paced first putts come up short. Pick a spot 12–18 in past the hole."]);
+    else if(M.putt.Lg/pm>=0.6)tips.push(["Putting pace",pct(M.putt.Lg,pm)+"% of badly paced first putts run long. Try to die it at the hole, front edge in."]);}
+  return tips;
+}
+/* bars */
+function mbar(parts){var t=parts.reduce(function(s,p){return s+p[1];},0); if(!t)return '<div class="mbar empty-bar"><i style="width:100%"></i></div>';
+  return '<div class="mbar">'+parts.map(function(p){var w=p[1]/t*100; if(!w)return ""; return '<i class="'+p[2]+'" style="width:'+w.toFixed(1)+'%">'+(w>=14?Math.round(w)+'%':'')+'</i>';}).join("")+'</div>'+
+    '<div class="mleg">'+parts.map(function(p){return '<span><i class="'+p[2]+'"></i>'+p[0]+' '+pct(p[1],t)+'%</span>';}).join("")+'</div>';}
+function teeBars(M){return mbar([["Left",M.tee.L,"mL"],["Fairway",M.tee.hit,"mH"],["Right",M.tee.R,"mR"],["Short",M.tee.S,"mS"]]);}
+function appBars(M){return mbar([["Left",M.app.L,"mL"],["Green",M.app.hit,"mH"],["Right",M.app.R,"mR"],["Short",M.app.S,"mS"],["Long",M.app.G,"mG"]]);}
+function puttBars(M){return (M.putt.ln?'<div class="lab" style="margin-top:4px">First putt · line ('+M.putt.ln+')</div>'+mbar([["Left",M.putt.L,"mL"],["On line",M.putt.O,"mH"],["Right",M.putt.R,"mR"]]):'')+
+  (M.putt.pn?'<div class="lab">First putt · pace ('+M.putt.pn+')</div>'+mbar([["Short",M.putt.S,"mS"],["Good",M.putt.G,"mH"],["Long",M.putt.Lg,"mG"]]):'');}
+function renderMisses(){
+  var el=document.getElementById("missOut"); if(!el)return;
+  var rng=D.missRange==null?10:D.missRange;
+  document.getElementById("missRange").innerHTML=[[5,"Last 5"],[10,"Last 10"],[20,"Last 20"],[0,"All"]].map(function(x){return '<button class="fchip sm'+(rng===x[0]?' on':'')+'" data-mr="'+x[0]+'">'+x[1]+'</button>';}).join("");
+  var list=missRounds(rng), M=missData(list);
+  if(!M.tee.n&&!M.app.n&&!M.putt.ln&&!M.putt.pn){
+    el.innerHTML='<div class="card"><h2>Nothing logged yet</h2><p class="hint" style="margin-top:0">On each hole, tap where the tee shot, approach and first putt missed. After a round this tab shows your miss percentages and where to aim, and it keeps updating as your pattern changes.</p></div>';return;}
+  var h='', tips=aimTips(M);
+  h+='<div class="card"><h2>Where to aim</h2>'+(tips.length?tips.map(function(t){return '<div class="directive"><b>'+esc(t[0])+'</b>'+esc(t[1])+'</div>';}).join(""):
+     '<div class="hint" style="margin:0">No strong pattern yet. A tip appears once one side takes 60% or more of at least 4 misses.</div>')+'</div>';
+  if(M.tee.n){
+    h+='<div class="card"><h2>Tee shots · '+M.tee.n+'</h2>'+teeBars(M);
+    var codes=Object.keys(M.tee.clubs).filter(function(c){return c!=="?";});
+    if(codes.length){h+='<table class="tbl" style="margin-top:10px"><thead><tr><th>Club</th><th style="text-align:right">Shots</th><th style="text-align:right">FW</th><th style="text-align:right">L</th><th style="text-align:right">R</th></tr></thead><tbody>'+
+      teeRows(M.tee.clubs).filter(function(t){return M.tee.clubs[t[0]];}).map(function(t){var c=M.tee.clubs[t[0]];
+        return '<tr><td class="club-nm">'+esc(t[1])+'</td><td class="num">'+c.n+'</td><td class="num">'+pct(c.hit,c.n)+'%</td><td class="num">'+pct(c.L,c.n)+'%</td><td class="num">'+pct(c.R,c.n)+'%</td></tr>';}).join("")+'</tbody></table>';}
+    h+='</div>';
+  }
+  if(M.app.n)h+='<div class="card"><h2>Approach · '+M.app.n+' greens</h2>'+appBars(M)+'<div class="hint">Includes par-3 tee shots.</div></div>';
+  if(M.putt.ln||M.putt.pn)h+='<div class="card"><h2>First putts</h2>'+puttBars(M)+'</div>';
+  /* trend: last 5 rounds against the rounds before them */
+  var all=missRounds(0);
+  if(all.length>=6){
+    var A=missData(all.slice(0,5)), B=missData(all.slice(5,25));
+    function row(lab,a,b,good){var d=a-b, arrow=d===0?'·':(d>0?'▲':'▼'), better=good==="up"?d>0:d<0;
+      return '<tr><td>'+lab+'</td><td class="num">'+b+'%</td><td class="num">'+a+'%</td><td class="num '+(d===0?'':(better?'tr-good':'tr-bad'))+'">'+arrow+' '+Math.abs(d)+'</td></tr>';}
+    var tr=[];
+    if(A.tee.n&&B.tee.n){tr.push(row("Fairways hit",pct(A.tee.hit,A.tee.n),pct(B.tee.hit,B.tee.n),"up"));tr.push(row("Tee misses left",pct(A.tee.L,A.tee.n),pct(B.tee.L,B.tee.n),"down"));tr.push(row("Tee misses right",pct(A.tee.R,A.tee.n),pct(B.tee.R,B.tee.n),"down"));}
+    if(A.app.n&&B.app.n){tr.push(row("Greens hit",pct(A.app.hit,A.app.n),pct(B.app.hit,B.app.n),"up"));tr.push(row("Approach short",pct(A.app.S,A.app.n),pct(B.app.S,B.app.n),"down"));}
+    if(A.putt.pn&&B.putt.pn)tr.push(row("First putts short",pct(A.putt.S,A.putt.pn),pct(B.putt.S,B.putt.pn),"down"));
+    if(tr.length)h+='<div class="card"><h2>Trend</h2><table class="tbl"><thead><tr><th></th><th style="text-align:right">Before</th><th style="text-align:right">Last 5</th><th style="text-align:right">Change</th></tr></thead><tbody>'+tr.join("")+'</tbody></table><div class="hint">Last 5 rounds against up to 20 before them.</div></div>';
+  }
+  h+='<div class="hint" style="text-align:center">'+list.length+' round'+(list.length===1?'':'s')+'. The caddy uses these numbers for its aim tips on every hole.</div>';
+  el.innerHTML=h;
+}
+document.getElementById("missRange").addEventListener("click",function(e){var b=e.target.closest("[data-mr]"); if(!b)return; D.missRange=+b.dataset.mr; save(); renderMisses();});
+/* after-round report: this round against your usual (last 10 rounds, excluding this one) */
+function missReportHTML(c,excludeId){
+  var M=missData([c]); if(!M.tee.n&&!M.app.n&&!M.putt.ln&&!M.putt.pn)return "";
+  var base=D.rounds.filter(function(r){return r.id!==excludeId;}).sort(function(a,b){return a.date<b.date?1:-1;}).slice(0,10).map(roundToCaddy), U=missData(base), has=base.length>0;
+  function line(lab,now,usual){return '<tr><td>'+lab+'</td><td class="num">'+now+'</td>'+(has?'<td class="num mr-u">'+usual+'</td>':'')+'</tr>';}
+  function lr(o,n){return n?("L "+pct(o.L,n)+"% · R "+pct(o.R,n)+"%"):"–";}
+  var rows="";
+  if(M.tee.n){rows+=line("Fairways",M.tee.hit+"/"+M.tee.n+" ("+pct(M.tee.hit,M.tee.n)+"%)",U.tee.n?pct(U.tee.hit,U.tee.n)+"%":"–");
+    rows+=line("Tee misses",lr(M.tee,M.tee.n)+(M.tee.S?" · short "+M.tee.S:""),lr(U.tee,U.tee.n));}
+  if(M.app.n){rows+=line("Greens",M.app.hit+"/"+M.app.n+" ("+pct(M.app.hit,M.app.n)+"%)",U.app.n?pct(U.app.hit,U.app.n)+"%":"–");
+    rows+=line("Green misses",lr(M.app,M.app.n),lr(U.app,U.app.n));
+    var am=M.app.S+M.app.G, um=U.app.S+U.app.G;
+    if(am)rows+=line("Short / long",M.app.S+" / "+M.app.G,um?pct(U.app.S,um)+"% short":"–");}
+  if(M.putt.ln)rows+=line("1st putt line","L "+M.putt.L+" · on "+M.putt.O+" · R "+M.putt.R,U.putt.ln?lr(U.putt,U.putt.ln):"–");
+  if(M.putt.pn)rows+=line("1st putt pace","short "+M.putt.S+" · good "+M.putt.G+" · long "+M.putt.Lg,U.putt.pn?pct(U.putt.S,U.putt.pn)+"% short":"–");
+  var tips=aimTips(M,3);
+  return '<div class="card"><h2>Miss report</h2><table class="tbl"><thead><tr><th></th><th style="text-align:right">This round</th>'+(has?'<th style="text-align:right">Your usual</th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table>'+
+    tips.map(function(t){return '<div class="directive"><b>'+esc(t[0])+' · today</b>'+esc(t[1])+'</div>';}).join("")+
+    '<div class="hint">'+(has?'"Your usual" is your last '+base.length+' round'+(base.length===1?'':'s')+'. ':'')+'Full history on the Misses tab.</div></div>';
+}
+/* caddy hooks */
+function teeAimTip(sL,sR){var MT=missData(missRounds(10)).tee, tb=sideBias(MT.L,MT.R,5); if(!tb)return "";
+  var W={L:"left",R:"right"},O={L:"right",R:"left"}, troubleOnMiss=(tb.side==="R"?sR>sL:sL>sR);
+  return " Your tee miss is "+W[tb.side]+" ("+tb.p+"%)"+(troubleOnMiss?" and that's the trouble side, so":", so")+" aim "+O[tb.side]+"-centre.";}
+function approachTip(){var M=missData(missRounds(10)), am=M.app.L+M.app.R+M.app.S+M.app.G;
+  if(am<4)return "Not enough rounds logged for your approach pattern yet. Between clubs? Pick the one that reaches the middle.";
+  var t=[]; if(M.app.S/am>=0.5)t.push(pct(M.app.S,am)+"% of your missed greens are short, so if you're between clubs take the longer one");
+  else if(M.app.G/am>=0.5)t.push(pct(M.app.G,am)+"% of your missed greens are long, so if you're between clubs take the shorter one");
+  var ab=sideBias(M.app.L,M.app.R,4); if(ab)t.push("you miss "+(ab.side==="R"?"right":"left")+" "+ab.p+"% of the time, so favour the "+(ab.side==="R"?"left":"right")+" half");
+  if(!t.length)return "No strong approach pattern: aim at the middle of the green.";
+  var s=t.join("; "); return s[0].toUpperCase()+s.slice(1)+".";}
+
+
+/* map graphics: redraw the to-the-green markers at round yardages, convert other labels */
+function mapSvg(h){
+  if(h.__svgYd)return h.__svgYd;
+  var sv=h.svg||"", vals=[];
+  sv=sv.replace(/<circle[^>]*class="yb-dot"\/><text[^>]*class="yb-num">(\d+)<\/text>/g,function(_,n){vals.push(+n);return "";});
+  var conv=function(t){return t.replace(/\d+/g,function(n){return Y(+n);});};
+  sv=sv.replace(/(<text[^>]*class="yb-(?:hz|gn)"[^>]*>)(.*?)(<\/text>)/g,function(_,a,t,b){return a+conv(t)+b;});
+  sv=sv.replace(/(<text[^>]*class="yb-small"[^>]*>)(\d+) m(<\/text>)/g,function(_,a,n,b){return a+Y(+n)+" yd"+b;});
+  if(vals.length&&h.pl&&h.s){
+    var vmax=Math.max.apply(null,vals), rev=h.pl.slice().reverse(), marks="";
+    [50,100,150,200,250,300].forEach(function(y){var m=toM(y); if(m<Math.min.apply(null,vals)-20||m>vmax+15)return;
+      var P=alongPl(rev,m*h.s); marks+='<circle cx="'+P[0].toFixed(1)+'" cy="'+P[1].toFixed(1)+'" r="2.2" class="yb-dot"/><text x="'+(P[0]+7).toFixed(1)+'" y="'+(P[1]+4).toFixed(1)+'" class="yb-num">'+y+'</text>';});
+    sv=sv.replace('class="yb-line"/>','class="yb-line"/>'+marks);
+  }
+  h.__svgYd=sv; return sv;
+}
+
 /* ---------------- boot ---------------- */
 function bootRender(){
-  applyTheme(); renderToday(); renderPractice(); renderBag();
+  applyTheme(); renderToday(); renderPractice(); renderBag(); renderMisses();
   renderCourses(); renderSettings(); showRoundsHome();
   document.getElementById("plDate").value=isoToday();
 }
